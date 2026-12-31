@@ -302,6 +302,8 @@
         const txt = (item.title + " " + item.desc + " " + item.category + " " + (item.previewTag || "") + " " + (item.content || "")).toLowerCase();
         return mCat && (!q || txt.includes(q));
       });
+      filtered.sort((a, b) => (a.type === b.type ? 0 : a.type === "Tool" ? -1 : 1));
+      
 
       statusBar.textContent = `Showing ${filtered.length} of ${techHubData.length} items`;
       if (!filtered.length) {
