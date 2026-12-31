@@ -3,145 +3,1060 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TechHub — Free AI Tools & Visual Prompts</title>
+  <title>TechHub — Free AI Tools &amp; Visual Prompts</title>
   <style>
+    /* =========================================
+       DESIGN TOKENS & THEME VARIABLES
+       ========================================= */
     :root {
       --bg: #07090f;
-      --glow: radial-gradient(circle at 50% -10%, rgba(56,189,248,0.18), transparent 55%);
-      --surface: rgba(17,24,39,0.88);
-      --solid: #111827;
-      --nav: rgba(7,9,15,0.8);
+      --bg-glow: radial-gradient(circle at 50% -12%, rgba(56, 189, 248, 0.16), transparent 55%),
+                 radial-gradient(circle at 85% 10%, rgba(129, 140, 248, 0.1), transparent 45%);
+      --surface: rgba(17, 24, 39, 0.88);
+      --surface-solid: #111827;
+      --surface-hover: #182235;
+      --nav-bg: rgba(7, 9, 15, 0.84);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent2: #818cf8;
-      --border: rgba(148,163,184,0.16);
-      --code: #0b101d;
-      --shadow: 0 10px 28px rgba(0,0,0,0.35);
+      --accent-2: #818cf8;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --code-bg: #0b101d;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+      --modal-backdrop: rgba(2, 6, 23, 0.78);
     }
+
     [data-theme="light"] {
       --bg: #f8fafc;
-      --glow: radial-gradient(circle at 50% -10%, rgba(2,132,199,0.12), transparent 55%);
-      --surface: rgba(255,255,255,0.95);
-      --solid: #ffffff;
-      --nav: rgba(248,250,252,0.85);
+      --bg-glow: radial-gradient(circle at 50% -12%, rgba(2, 132, 199, 0.12), transparent 55%);
+      --surface: rgba(255, 255, 255, 0.96);
+      --surface-solid: #ffffff;
+      --surface-hover: #f1f5f9;
+      --nav-bg: rgba(248, 250, 252, 0.88);
       --text: #0f172a;
       --muted: #475569;
       --accent: #0284c7;
-      --accent2: #4f46e5;
-      --border: rgba(15,23,42,0.1);
-      --code: #f1f5f9;
-      --shadow: 0 8px 24px rgba(15,23,42,0.06);
+      --accent-2: #4f46e5;
+      --border: rgba(15, 23, 42, 0.11);
+      --border-strong: rgba(2, 132, 199, 0.45);
+      --code-bg: #f1f5f9;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --modal-backdrop: rgba(15, 23, 42, 0.55);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg) var(--glow) no-repeat;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      background-repeat: no-repeat;
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
+
+    /* =========================================
+       STICKY GLASS HEADER & THREE-DOTS MENU
+       ========================================= */
     header {
-      position: sticky; top: 0; z-index: 50;
-      background: var(--nav);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
     }
-    .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 0 10px var(--accent); }
-    .logo span { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .theme-btn { background: var(--solid); color: var(--text); border: 1px solid var(--border); padding: 7px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
-    main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 50px; }
-    .hero { text-align: center; margin-bottom: 20px; }
-    .pill { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--accent); background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.25); padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
-    .hero h1 { font-size: 1.8rem; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
-    .hero h1 span { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero p { color: var(--muted); font-size: 0.92rem; max-width: 500px; margin: 0 auto 16px; }
-    .search-input { width: 100%; max-width: 540px; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.94rem; outline: none; box-shadow: var(--shadow); }
-    .search-input:focus { border-color: var(--accent); }
-    .filters { display: flex; gap: 8px; overflow-x: auto; padding: 16px 0 8px; margin-bottom: 10px; scrollbar-width: none; }
-    .filters::-webkit-scrollbar { display: none; }
-    .chip { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
-    .chip.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border-color: transparent; }
-    .status { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 16px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow); }
-    .tool-head { display: flex; align-items: center; gap: 12px; }
-    .logo-box { width: 46px; height: 46px; border-radius: 12px; background: var(--code); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 800; color: var(--accent); }
-    .logo-box img { width: 28px; height: 28px; object-fit: contain; border-radius: 6px; }
-    .meta h2 { font-size: 1.04rem; font-weight: 700; }
-    .tags { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
-    .badge { font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; }
-    .b-tool { background: rgba(56,189,248,0.14); color: var(--accent); }
-    .b-prompt { background: rgba(168,85,247,0.16); color: #c084fc; }
-    [data-theme="light"] .b-prompt { color: #7e22ce; }
-    .cat { font-size: 0.74rem; color: var(--muted); }
-    .demo { position: relative; width: 100%; aspect-ratio: 16/10; border-radius: 13px; overflow: hidden; border: 1px solid var(--border); display: flex; align-items: flex-end; padding: 10px; }
-    .demo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
-    .demo-fb { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,0.6); padding: 12px; }
-    .demo-fb strong { font-size: 1.05rem; }
-    .demo-fb span { font-size: 0.75rem; opacity: 0.85; }
-    .demo-lbl { position: relative; z-index: 3; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; background: rgba(0,0,0,0.65); color: #fff; padding: 4px 9px; border-radius: 999px; }
+
+    .header-top {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .logo span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .menu-wrap {
+      position: relative;
+    }
+
+    .dots-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.25rem;
+      line-height: 1;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .dots-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .dots-btn:active {
+      transform: scale(0.95);
+    }
+
+    .dropdown {
+      position: absolute;
+      top: 48px;
+      right: 0;
+      width: 230px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 80;
+    }
+
+    .dropdown.open {
+      display: flex;
+      animation: fadeDrop 0.14s ease-out;
+    }
+
+    @keyframes fadeDrop {
+      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .drop-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+
+    .drop-item:hover {
+      background: var(--surface-hover);
+    }
+
+    .drop-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .drop-icon {
+      font-size: 1rem;
+      width: 18px;
+      text-align: center;
+    }
+
+    .saved-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      min-width: 22px;
+      text-align: center;
+    }
+
+    .drop-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 8px;
+    }
+
+    /* =========================================
+       SCROLLABLE MULTI-PAGE NAVIGATION BAR
+       ========================================= */
+    .page-nav-wrap {
+      border-top: 1px solid var(--border);
+      background: var(--nav-bg);
+    }
+
+    .page-nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .page-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      background: var(--surface-solid);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .nav-pill.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
+    }
+
+    /* =========================================
+       MAIN CONTAINER & HERO
+       ========================================= */
+    main {
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 16px 48px;
+      flex: 1;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-width: 520px;
+      margin: 0 auto 16px;
+    }
+
+    /* Global Search Bar */
+    .search-box {
+      max-width: 560px;
+      margin: 0 auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 88px 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 8px;
+      background: var(--surface-hover);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
+
+    .clear-search-btn.visible {
+      display: inline-block;
+    }
+
+    /* =========================================
+       SECTION HEADERS & HOME CATEGORY GRID
+       ========================================= */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 24px 0 14px;
+    }
+
+    .section-head h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .section-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .link-btn {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 2x3 Category Grid on Home */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .cat-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .cat-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .cat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .cat-card h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .cat-card span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* =========================================
+       CARDS GRID (TOOLS & PHOTO PROMPTS)
+       ========================================= */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 15px;
+    }
+
+    @media (max-width: 480px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .tool-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--accent);
+      overflow: hidden;
+    }
+
+    .logo-box img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .meta h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .b-tool {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+    }
+
+    .b-prompt {
+      background: rgba(168, 85, 247, 0.16);
+      color: #c084fc;
+    }
+
+    [data-theme="light"] .b-prompt {
+      color: #7e22ce;
+    }
+
+    .cat-lbl {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Bookmark Button */
+    .save-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--code-bg);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 1rem;
+      transition: all 0.15s ease;
+    }
+
+    .save-btn.saved {
+      color: #f43f5e;
+      border-color: rgba(244, 63, 94, 0.45);
+      background: rgba(244, 63, 94, 0.12);
+    }
+
+    .save-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Demo Preview Frame for Photo Prompts */
+    .demo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px;
+    }
+
+    .demo-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+    }
+
+    .demo-fb {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+      padding: 12px;
+    }
+
+    .demo-fb strong {
+      font-size: 1.04rem;
+    }
+
+    .demo-fb span {
+      font-size: 0.75rem;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    .demo-lbl {
+      position: relative;
+      z-index: 3;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: rgba(0, 0, 0, 0.65);
+      color: #ffffff;
+      padding: 4px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* 8 Photo Prompt Visual Fallback Gradients */
     .s-golden { background: radial-gradient(circle at 80% 20%, #fde047, #f59e0b 35%, #9a3412 75%, #1c1917); }
     .s-bw { background: linear-gradient(135deg, #f8fafc, #64748b 40%, #1e293b 72%, #020617); }
-    .s-bokeh { background: radial-gradient(circle at 22% 30%, rgba(56,189,248,0.65), transparent 26%), radial-gradient(circle at 76% 28%, rgba(251,191,36,0.55), transparent 26%), linear-gradient(135deg, #0f172a, #1e293b); }
+    .s-bokeh { background: radial-gradient(circle at 22% 30%, rgba(56,189,248,0.65), transparent 26%), radial-gradient(circle at 76% 28%, rgba(251,191,36,0.55), transparent 26%), radial-gradient(circle at 60% 75%, rgba(168,85,247,0.5), transparent 28%), linear-gradient(135deg, #0f172a, #1e293b); }
     .s-sunset { background: linear-gradient(180deg, #3b0764, #9d174d 38%, #ea580c 72%, #fbbf24); }
     .s-motion { background: repeating-linear-gradient(110deg, #1e1b4b 0, #312e81 18px, #4f46e5 32px, #0f172a 55px); }
     .s-studio { background: radial-gradient(circle at 50% 25%, #334155, #0f172a 58%, #020617); }
-    .desc { font-size: 0.87rem; color: var(--muted); }
-    .pbox { background: var(--code); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 0.8rem; font-family: ui-monospace, Menlo, monospace; max-height: 94px; overflow-y: auto; white-space: pre-wrap; }
-    .actions { margin-top: auto; display: flex; gap: 8px; }
-    .btn { flex: 1; text-align: center; text-decoration: none; padding: 10px; border-radius: 11px; font-size: 0.84rem; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: transparent; color: var(--text); }
-    .btn-p { background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; color: #fff; }
-    .btn:active { transform: scale(0.97); }
-    .empty { grid-column: 1/-1; text-align: center; padding: 40px 16px; color: var(--muted); background: var(--surface); border: 1px dashed var(--border); border-radius: 16px; }
-    footer { text-align: center; padding: 22px 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.8rem; }
-    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); background: #0f172a; color: #fff; border: 1px solid var(--accent); padding: 10px 18px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.2s; z-index: 100; }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    @media (max-width: 480px) { .hero h1 { font-size: 1.5rem; } .grid { grid-template-columns: 1fr; } }
+    .s-cyber { background: linear-gradient(135deg, #ec4899 0%, #6366f1 48%, #06b6d4 100%); }
+    .s-vintage { background: linear-gradient(135deg, #d97706 0%, #92400e 45%, #451a03 100%); }
+
+    .prompt-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .pbox {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      max-height: 92px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    .actions {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: none;
+      color: #ffffff;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================
+       PAGINATION CONTROLS
+       ========================================= */
+    .pagination {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .page-btn {
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+    }
+
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .page-info {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Teaser Banner on Home */
+    .teaser-banner {
+      margin-top: 12px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.14));
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .teaser-banner h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .teaser-banner p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .teaser-cta {
+      align-self: flex-start;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+    }
+
+    /* =========================================
+       MODALS (ABOUT, PRIVACY, SUGGEST)
+       ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--code-bg);
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-body p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--code-bg);
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+    }
+
+    /* =========================================
+       FOOTER & TOAST
+       ========================================= */
+    footer {
+      text-align: center;
+      padding: 22px 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 120;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
+
+  <!-- Sticky Glass Header -->
   <header>
-    <div class="nav-inner">
-      <div class="logo"><span class="dot"></span>Tech<span>Hub</span></div>
-      <button class="theme-btn" id="themeToggle">Light Mode</button>
+    <div class="header-top">
+      <div class="logo" id="logoBtn" role="button" tabindex="0" aria-label="Go to TechHub Home">
+        <span class="logo-dot"></span>
+        Tech<span>Hub</span>
+      </div>
+
+      <!-- Three-Dots Menu -->
+      <div class="menu-wrap">
+        <button class="dots-btn" id="dotsBtn" aria-label="Open menu" aria-expanded="false">&#8942;</button>
+        <div class="dropdown" id="dropdownMenu" role="menu">
+          <button class="drop-item" id="menuSavedBtn" role="menuitem">
+            <span class="drop-left"><span class="drop-icon">&#9829;</span> Saved Items</span>
+            <span class="saved-badge" id="savedCountBadge">0</span>
+          </button>
+          <button class="drop-item" id="menuThemeBtn" role="menuitem">
+            <span class="drop-left"><span class="drop-icon" id="themeIcon">&#9728;</span> <span id="themeLabel">Switch to Light Mode</span></span>
+          </button>
+          <button class="drop-item" id="menuShareBtn" role="menuitem">
+            <span class="drop-left"><span class="drop-icon">&#10148;</span> Share TechHub</span>
+          </button>
+          <div class="drop-divider"></div>
+          <button class="drop-item" id="menuAboutBtn" role="menuitem">
+            <span class="drop-left"><span class="drop-icon">&#8505;</span> About TechHub</span>
+          </button>
+          <button class="drop-item" id="menuPrivacyBtn" role="menuitem">
+            <span class="drop-left"><span class="drop-icon">&#128274;</span> Privacy Policy</span>
+          </button>
+          <button class="drop-item" id="menuSuggestBtn" role="menuitem">
+            <span class="drop-left"><span class="drop-icon">&#43;</span> Suggest a Tool</span>
+          </button>
+        </div>
+      </div>
     </div>
+
+    <!-- Scrollable Multi-Page Navigation Bar -->
+    <nav class="page-nav-wrap" aria-label="Page navigation">
+      <div class="page-nav" id="pageNav">
+        <button class="nav-pill active" data-page="Home">Home</button>
+        <button class="nav-pill" data-page="Coding">Coding</button>
+        <button class="nav-pill" data-page="AI Chat">AI Chat</button>
+        <button class="nav-pill" data-page="Image &amp; Video">Image &amp; Video</button>
+        <button class="nav-pill" data-page="Study">Study</button>
+        <button class="nav-pill" data-page="Audio &amp; Design">Audio &amp; Design</button>
+        <button class="nav-pill" data-page="Photo Prompts">Photo Prompts</button>
+      </div>
+    </nav>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="pill">Free AI Directory &amp; Photo Prompts</div>
-      <h1>AI Tools &amp; <span>Visual Prompts</span></h1>
-      <p>Explore top free AI tools with quick access and copy viral photo-editing prompts with instant style previews.</p>
-      <input type="text" id="searchInput" class="search-input" placeholder="Search golden hour, bokeh, sunset, Gemini, editing..." />
-    </section>
+  <!-- Main Dynamic Page Content -->
+  <main id="appMain"></main>
 
-    <div class="filters" id="filterBar">
-      <button class="chip active" data-cat="All">All</button>
-      <button class="chip" data-cat="Photo Prompts">Photo Prompts</button>
-      <button class="chip" data-cat="AI Tools">AI Tools</button>
-      <button class="chip" data-cat="Image/Video">Image/Video</button>
-      <button class="chip" data-cat="Study">Study</button>
-      <button class="chip" data-cat="Coding">Coding</button>
+  <!-- Footer -->
+  <footer>
+    TechHub &copy; 2026 &bull; Free AI Tools &amp; Visual Photo Prompts
+  </footer>
+
+  <!-- Modal Backdrop -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Modal Title</h3>
+        <button class="close-btn" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
     </div>
+  </div>
 
-    <div class="status" id="statusBar">Showing all items</div>
-    <section class="grid" id="cardsGrid"></section>
-  </main>
-
-  <footer>TechHub &copy; 2026 &bull; Free AI Tools &amp; Visual Photo Prompts</footer>
+  <!-- Toast Notification -->
   <div class="toast" id="toast">Copied!</div>
 
   <script>
-    const techHubData = [
+    // =========================================
+    // DATA: 32 FREE AI TOOLS + 8 PHOTO PROMPTS
+    // =========================================
+    const TOOLS = [
+      // --- CODING (8) ---
+      { id: "t-codepen", title: "CodePen", category: "Coding", domain: "codepen.io", url: "https://codepen.io", desc: "Write, preview, and share HTML, CSS, and JavaScript snippets live in your browser.", featured: true },
+      { id: "t-replit", title: "Replit", category: "Coding", domain: "replit.com", url: "https://replit.com", desc: "Cloud IDE with built-in AI assistance to build and deploy apps from any device." },
+      { id: "t-github", title: "GitHub", category: "Coding", domain: "github.com", url: "https://github.com", desc: "Host code repositories, collaborate on projects, and publish free static websites." },
+      { id: "t-vscode", title: "VS Code Web", category: "Coding", domain: "vscode.dev", url: "https://vscode.dev", desc: "Lightweight browser version of Visual Studio Code with zero installation needed." },
+      { id: "t-stackblitz", title: "StackBlitz", category: "Coding", domain: "stackblitz.com", url: "https://stackblitz.com", desc: "Instant full-stack web dev environments powered by WebContainers right in Chrome." },
+      { id: "t-w3schools", title: "W3Schools", category: "Coding", domain: "w3schools.com", url: "https://www.w3schools.com", desc: "Beginner-friendly interactive tutorials and live code editors for web languages." },
+      { id: "t-mdn", title: "MDN Web Docs", category: "Coding", domain: "developer.mozilla.org", url: "https://developer.mozilla.org", desc: "The most trusted reference documentation for HTML, CSS, JavaScript, and Web APIs." },
+      { id: "t-cursor", title: "Cursor", category: "Coding", domain: "cursor.com", url: "https://cursor.com", desc: "AI-first code editor designed to help developers write, refactor, and debug faster." },
+
+      // --- AI CHAT (6) ---
+      { id: "t-gemini", title: "Google Gemini", category: "AI Chat", domain: "gemini.google.com", url: "https://gemini.google.com", desc: "Fast multimodal AI assistant for coding, photo prompts, study notes, and research.", featured: true },
+      { id: "t-chatgpt", title: "ChatGPT", category: "AI Chat", domain: "chatgpt.com", url: "https://chatgpt.com", desc: "Versatile AI assistant for writing, brainstorming, coding, and image generation.", featured: true },
+      { id: "t-claude", title: "Claude", category: "AI Chat", domain: "claude.ai", url: "https://claude.ai", desc: "Thoughtful AI known for clean writing, deep analysis, and high-quality code output." },
+      { id: "t-deepseek", title: "DeepSeek", category: "AI Chat", domain: "chat.deepseek.com", url: "https://chat.deepseek.com", desc: "Powerful open-weight reasoning AI for math, logic, and technical coding tasks." },
+      { id: "t-grok", title: "Grok", category: "AI Chat", domain: "grok.com", url: "https://grok.com", desc: "Real-time AI assistant with fast answers, image generation, and web awareness." },
+      { id: "t-metaai", title: "Meta AI", category: "AI Chat", domain: "meta.ai", url: "https://www.meta.ai", desc: "Free conversational AI assistant with quick image creation and web search." },
+
+      // --- IMAGE & VIDEO (8) ---
+      { id: "t-photopea", title: "Photopea", category: "Image & Video", domain: "photopea.com", url: "https://www.photopea.com", desc: "Free browser-based Photoshop alternative supporting PSD, PNG, and pro editing.", featured: true },
+      { id: "t-removebg", title: "Remove.bg", category: "Image & Video", domain: "remove.bg", url: "https://www.remove.bg", desc: "Remove photo backgrounds cleanly in 5 seconds with automatic AI edge detection." },
+      { id: "t-canva", title: "Canva", category: "Image & Video", domain: "canva.com", url: "https://www.canva.com", desc: "Create thumbnails, social posts, posters, and presentations with free templates." },
+      { id: "t-capcut", title: "CapCut Web", category: "Image & Video", domain: "capcut.com", url: "https://www.capcut.com", desc: "Online video editor with auto-captions, trending transitions, and AI effects." },
+      { id: "t-leonardo", title: "Leonardo AI", category: "Image & Video", domain: "leonardo.ai", url: "https://leonardo.ai", desc: "Generate high-detail AI art, portraits, and game assets with daily free tokens." },
+      { id: "t-ideogram", title: "Ideogram", category: "Image & Video", domain: "ideogram.ai", url: "https://ideogram.ai", desc: "AI image generator famous for accurate typography, logos, and poster designs." },
+      { id: "t-upscale", title: "Upscale.media", category: "Image & Video", domain: "upscale.media", url: "https://www.upscale.media", desc: "Enhance and upscale low-resolution images to crisp HD quality automatically." },
+      { id: "t-kling", title: "Kling AI", category: "Image & Video", domain: "klingai.com", url: "https://klingai.com", desc: "Next-gen AI video generator that turns text prompts and photos into smooth clips." },
+
+      // --- STUDY (6) ---
+      { id: "t-perplexity", title: "Perplexity AI", category: "Study", domain: "perplexity.ai", url: "https://www.perplexity.ai", desc: "AI answer engine delivering accurate research backed by real-time web citations." },
+      { id: "t-notebooklm", title: "NotebookLM", category: "Study", domain: "notebooklm.google.com", url: "https://notebooklm.google.com", desc: "Upload PDFs and notes to generate instant summaries, FAQs, and audio overviews." },
+      { id: "t-quizlet", title: "Quizlet", category: "Study", domain: "quizlet.com", url: "https://quizlet.com", desc: "Smart flashcards, practice tests, and memory games for faster exam revision." },
+      { id: "t-wolfram", title: "WolframAlpha", category: "Study", domain: "wolframalpha.com", url: "https://www.wolframalpha.com", desc: "Computational knowledge engine for step-by-step math, physics, and chemistry." },
+      { id: "t-quillbot", title: "QuillBot", category: "Study", domain: "quillbot.com", url: "https://quillbot.com", desc: "Paraphrasing, grammar checking, and summarizing tool for cleaner essays and notes." },
+      { id: "t-gamma", title: "Gamma AI", category: "Study", domain: "gamma.app", url: "https://gamma.app", desc: "Generate polished slide decks and study presentations from a single topic prompt." },
+
+      // --- AUDIO & DESIGN (4) ---
+      { id: "t-elevenlabs", title: "ElevenLabs", category: "Audio & Design", domain: "elevenlabs.io", url: "https://elevenlabs.io", desc: "Ultra-realistic AI text-to-speech and voiceovers for videos and reels." },
+      { id: "t-suno", title: "Suno AI", category: "Audio & Design", domain: "suno.com", url: "https://suno.com", desc: "Create full original songs with vocals and background music from a text prompt." },
+      { id: "t-figma", title: "Figma", category: "Audio & Design", domain: "figma.com", url: "https://www.figma.com", desc: "Collaborative browser-based UI/UX design tool for websites, apps, and prototypes." },
+      { id: "t-coolors", title: "Coolors", category: "Audio & Design", domain: "coolors.co", url: "https://coolors.co", desc: "Super-fast color palette generator for modern websites, graphics, and branding." }
+    ];
+
+    const PROMPTS = [
       {
+        id: "p-golden",
         title: "Golden Hour Sunlight Portrait",
-        type: "Prompt",
-        category: "Image/Video",
+        category: "Photo Prompts",
         styleClass: "s-golden",
         previewTag: "Warm Sun Rays",
         image: "images/golden-hour.jpg",
@@ -149,9 +1064,9 @@
         content: "Edit this photo of the boy so warm golden hour sunlight is falling naturally across his face and shoulders, soft lens flare from the side, rich warm tones, natural skin texture, shallow depth of field, shot on 85mm lens, photorealistic, keep his exact face and outfit unchanged."
       },
       {
+        id: "p-bw",
         title: "Dramatic Black & White Look",
-        type: "Prompt",
-        category: "Image/Video",
+        category: "Photo Prompts",
         styleClass: "s-bw",
         previewTag: "Monochrome B&W",
         image: "images/bw-portrait.jpg",
@@ -159,9 +1074,9 @@
         content: "Convert this photo into a dramatic high-contrast black and white portrait, crisp facial details, deep rich shadows, subtle silver film grain, soft directional lighting on the face, clean editorial photography style, preserve exact facial features."
       },
       {
+        id: "p-bokeh",
         title: "DSLR Background Blur (Bokeh)",
-        type: "Prompt",
-        category: "Image/Video",
+        category: "Photo Prompts",
         styleClass: "s-bokeh",
         previewTag: "f/1.4 Creamy Bokeh",
         image: "images/bg-blur.jpg",
@@ -169,9 +1084,9 @@
         content: "Keep the person in the foreground completely sharp and in clear focus, and apply a natural creamy DSLR f/1.4 bokeh blur to the entire background with soft glowing light circles, accurate edge separation around hair and shoulders, realistic camera depth of field."
       },
       {
+        id: "p-sunset",
         title: "Dreamy Sunset Sky Background",
-        type: "Prompt",
-        category: "Image/Video",
+        category: "Photo Prompts",
         styleClass: "s-sunset",
         previewTag: "Vibrant Sunset Sky",
         image: "images/sunset-sky.jpg",
@@ -179,9 +1094,9 @@
         content: "Replace the background sky with a breathtaking vibrant sunset sky filled with glowing orange, pink, and deep purple clouds near the horizon, add matching warm rim light along the subject's hair and edges so the lighting blends naturally, photorealistic outdoor portrait."
       },
       {
-        title: "Cinematic Aesthetic Blur",
-        type: "Prompt",
-        category: "Image/Video",
+        id: "p-motion",
+        title: "Cinematic Aesthetic Motion Blur",
+        category: "Photo Prompts",
         styleClass: "s-motion",
         previewTag: "Dreamy Motion Blur",
         image: "images/motion-blur.jpg",
@@ -189,9 +1104,9 @@
         content: "Apply a subtle artistic slow-shutter motion blur around the background and edges while keeping the subject's face softly recognizable, moody cool-blue and warm-amber film color grading, vintage 35mm cinema aesthetic, natural film grain."
       },
       {
+        id: "p-studio",
         title: "Moody Dark Studio Portrait",
-        type: "Prompt",
-        category: "Image/Video",
+        category: "Photo Prompts",
         styleClass: "s-studio",
         previewTag: "Dark Rim Lighting",
         image: "images/dark-studio.jpg",
@@ -199,179 +1114,567 @@
         content: "Place the subject against a clean dark charcoal studio backdrop, soft dramatic side key light illuminating one side of the face with subtle cool rim lighting on the hair and shoulders, sharp eyes, high-end magazine portrait look, keep exact face unchanged."
       },
       {
-        title: "Google Gemini",
-        type: "Tool",
-        category: "AI Tools",
-        domain: "gemini.google.com",
-        desc: "Free AI assistant for photo editing prompts, coding, study notes, and fast research.",
-        url: "https://gemini.google.com"
+        id: "p-cyber",
+        title: "Cyberpunk Neon Night Look",
+        category: "Photo Prompts",
+        styleClass: "s-cyber",
+        previewTag: "Neon Pink & Cyan",
+        image: "images/cyberpunk-neon.jpg",
+        desc: "Adds futuristic glowing pink and cyan city neon reflections at night.",
+        content: "Transform this portrait into a cinematic cyberpunk night scene with glowing cyan and magenta neon lights reflecting softly on the face and jacket, blurred rainy city lights in the background, ultra-sharp eyes, photorealistic 35mm night photography, keep exact face unchanged."
       },
       {
-        title: "ChatGPT",
-        type: "Tool",
-        category: "AI Tools",
-        domain: "chatgpt.com",
-        desc: "Versatile AI for writing, brainstorming, image generation, and daily problem solving.",
-        url: "https://chatgpt.com"
-      },
-      {
-        title: "Perplexity AI",
-        type: "Tool",
-        category: "Study",
-        domain: "perplexity.ai",
-        desc: "AI search engine that gives direct answers backed by real-time web citations.",
-        url: "https://www.perplexity.ai"
-      },
-      {
-        title: "NotebookLM",
-        type: "Tool",
-        category: "Study",
-        domain: "notebooklm.google.com",
-        desc: "Upload PDFs or class notes to generate instant summaries and audio overviews.",
-        url: "https://notebooklm.google.com"
-      },
-      {
-        title: "Photopea",
-        type: "Tool",
-        category: "Image/Video",
-        domain: "photopea.com",
-        desc: "Free browser-based Photoshop alternative for pro photo editing with zero download.",
-        url: "https://www.photopea.com"
-      },
-      {
-        title: "Remove.bg",
-        type: "Tool",
-        category: "Image/Video",
-        domain: "remove.bg",
-        desc: "Remove any photo background cleanly in 5 seconds with automatic AI edge detection.",
-        url: "https://www.remove.bg"
-      },
-      {
-        title: "Canva",
-        type: "Tool",
-        category: "Image/Video",
-        domain: "canva.com",
-        desc: "Design thumbnails, posters, social media graphics, and presentations effortlessly.",
-        url: "https://www.canva.com"
-      },
-      {
-        title: "CodePen",
-        type: "Tool",
-        category: "Coding",
-        domain: "codepen.io",
-        desc: "Write, preview, and test HTML, CSS, and JavaScript code live inside your browser.",
-        url: "https://codepen.io"
+        id: "p-vintage",
+        title: "Vintage 90s Film Camera Look",
+        category: "Photo Prompts",
+        styleClass: "s-vintage",
+        previewTag: "Retro 35mm Film",
+        image: "images/vintage-film.jpg",
+        desc: "Applies nostalgic 90s Kodak film colors, subtle grain, and soft flash glow.",
+        content: "Give this photo an authentic 1990s 35mm film camera aesthetic, warm faded Kodak Gold color palette, subtle natural film grain, soft on-camera flash lighting, slightly muted shadows, candid nostalgic vibe, keep the subject's exact face and pose unchanged."
       }
     ];
 
-    const grid = document.getElementById("cardsGrid");
-    const searchInput = document.getElementById("searchInput");
-    const filterBar = document.getElementById("filterBar");
-    const statusBar = document.getElementById("statusBar");
-    const themeToggle = document.getElementById("themeToggle");
-    const toast = document.getElementById("toast");
-    let activeCategory = "All", toastTimer;
+    const CATEGORIES = [
+      { name: "Coding", icon: "&#128187;", count: TOOLS.filter(t => t.category === "Coding").length, label: "Tools" },
+      { name: "AI Chat", icon: "&#129302;", count: TOOLS.filter(t => t.category === "AI Chat").length, label: "Tools" },
+      { name: "Image & Video", icon: "&#127916;", count: TOOLS.filter(t => t.category === "Image & Video").length, label: "Tools" },
+      { name: "Study", icon: "&#128218;", count: TOOLS.filter(t => t.category === "Study").length, label: "Tools" },
+      { name: "Audio & Design", icon: "&#127912;", count: TOOLS.filter(t => t.category === "Audio & Design").length, label: "Tools" },
+      { name: "Photo Prompts", icon: "&#10024;", count: PROMPTS.length, label: "Prompts" }
+    ];
 
+    // =========================================
+    // APP STATE & STORAGE
+    // =========================================
+    const ITEMS_PER_PAGE = 6;
+    let currentPage = "Home";
+    let pageNumber = 1;
+    let searchQuery = "";
+    let savedIds = new Set();
+
+    try {
+      const raw = JSON.parse(localStorage.getItem("techhub_saved") || "[]");
+      if (Array.isArray(raw)) savedIds = new Set(raw);
+    } catch (e) {
+      savedIds = new Set();
+    }
+
+    // DOM Elements
+    const appMain = document.getElementById("appMain");
+    const pageNav = document.getElementById("pageNav");
+    const logoBtn = document.getElementById("logoBtn");
+    const dotsBtn = document.getElementById("dotsBtn");
+    const dropdownMenu = document.getElementById("dropdownMenu");
+    const savedCountBadge = document.getElementById("savedCountBadge");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const toast = document.getElementById("toast");
+
+    let toastTimer;
+
+    // =========================================
+    // HELPERS (TOAST, CLIPBOARD, THEME, SAVED)
+    // =========================================
     function showToast(msg) {
       toast.textContent = msg;
       toast.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1900);
     }
 
-    function copyText(text, msg) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => showToast(msg));
-      } else {
+    function copyText(text, successMsg) {
+      try {
         const ta = document.createElement("textarea");
         ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
         document.execCommand("copy");
         document.body.removeChild(ta);
-        showToast(msg);
+        showToast(successMsg);
+      } catch (err) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg));
+        }
       }
     }
 
-    function render() {
-      const q = searchInput.value.trim().toLowerCase();
-      const filtered = techHubData.filter(item => {
-        const mCat = activeCategory === "All" || item.category === activeCategory ||
-          (activeCategory === "Photo Prompts" && item.type === "Prompt") ||
-          (activeCategory === "AI Tools" && item.type === "Tool");
-        const txt = (item.title + " " + item.desc + " " + item.category + " " + (item.previewTag || "") + " " + (item.content || "")).toLowerCase();
-        return mCat && (!q || txt.includes(q));
-      });
-      filtered.sort((a, b) => (a.type === b.type ? 0 : a.type === "Tool" ? -1 : 1));
-      
+    function updateSavedBadge() {
+      savedCountBadge.textContent = savedIds.size;
+    }
 
-      statusBar.textContent = `Showing ${filtered.length} of ${techHubData.length} items`;
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="empty">No matching tools or photo prompts found.</div>`;
+    function persistSaved() {
+      try {
+        localStorage.setItem("techhub_saved", JSON.stringify(Array.from(savedIds)));
+      } catch (e) {}
+      updateSavedBadge();
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const isDark = theme === "dark";
+      themeIcon.innerHTML = isDark ? "&#9728;" : "&#9790;";
+      themeLabel.textContent = isDark ? "Switch to Light Mode" : "Switch to Dark Mode";
+      try {
+        localStorage.setItem("techhub_theme", theme);
+      } catch (e) {}
+    }
+
+    // =========================================
+    // NAVIGATION & RENDERING
+    // =========================================
+    function navigateTo(page, resetScroll = true) {
+      currentPage = page;
+      pageNumber = 1;
+      if (page !== "Home") searchQuery = "";
+      updateNavHighlight();
+      renderPage();
+      if (resetScroll) window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function updateNavHighlight() {
+      document.querySelectorAll(".nav-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.page === currentPage);
+      });
+    }
+
+    function renderToolCard(tool) {
+      const isSaved = savedIds.has(tool.id);
+      const logoUrl = `https://www.google.com/s2/favicons?domain=${tool.domain}&sz=128`;
+      const initial = tool.title.charAt(0).toUpperCase();
+
+      return `
+        <article class="card">
+          <div class="tool-head">
+            <div class="logo-box">
+              <img src="${logoUrl}" alt="${tool.title} logo" loading="lazy" onerror="this.parentElement.textContent='${initial}'" />
+            </div>
+            <div class="meta">
+              <h3>${tool.title}</h3>
+              <div class="tags">
+                <span class="badge b-tool">Free</span>
+                <span class="cat-lbl">${tool.category}</span>
+              </div>
+            </div>
+            <button class="save-btn ${isSaved ? "saved" : ""}" onclick="toggleSave('${tool.id}')" aria-label="Save ${tool.title}" title="${isSaved ? "Remove from saved" : "Save item"}">
+              ${isSaved ? "&#9829;" : "&#9825;"}
+            </button>
+          </div>
+          <p class="desc">${tool.desc}</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="${tool.url}" target="_blank" rel="noopener">Visit Tool</a>
+            <button class="btn" onclick="copyById('${tool.id}')">Copy Link</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPromptCard(prompt) {
+      const isSaved = savedIds.has(prompt.id);
+
+      return `
+        <article class="card">
+          <div class="demo-frame ${prompt.styleClass}">
+            <div class="demo-fb">
+              <strong>${prompt.previewTag}</strong>
+              <span>Demo Result Preview</span>
+            </div>
+            <img src="${prompt.image}" alt="${prompt.title} demo" loading="lazy" onerror="this.style.display='none'" />
+            <span class="demo-lbl">Demo Result</span>
+          </div>
+          <div class="prompt-head">
+            <div class="meta">
+              <h3>${prompt.title}</h3>
+              <div class="tags">
+                <span class="badge b-prompt">Photo Prompt</span>
+                <span class="cat-lbl">${prompt.previewTag}</span>
+              </div>
+            </div>
+            <button class="save-btn ${isSaved ? "saved" : ""}" onclick="toggleSave('${prompt.id}')" aria-label="Save ${prompt.title}" title="${isSaved ? "Remove from saved" : "Save prompt"}">
+              ${isSaved ? "&#9829;" : "&#9825;"}
+            </button>
+          </div>
+          <p class="desc">${prompt.desc}</p>
+          <div class="pbox">${prompt.content}</div>
+          <div class="actions">
+            <button class="btn btn-primary" onclick="copyById('${prompt.id}')">Copy Prompt</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPagination(totalItems) {
+      const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
+      if (totalPages <= 1) return "";
+
+      return `
+        <div class="pagination">
+          <button class="page-btn" onclick="changePage(${pageNumber - 1})" ${pageNumber <= 1 ? "disabled" : ""}>&larr; Prev</button>
+          <span class="page-info">Page ${pageNumber} of ${totalPages}</span>
+          <button class="page-btn" onclick="changePage(${pageNumber + 1})" ${pageNumber >= totalPages ? "disabled" : ""}>Next &rarr;</button>
+        </div>
+      `;
+    }
+
+    function renderHome() {
+      const q = searchQuery.trim().toLowerCase();
+
+      // If user is typing in global search, show instant live results across all 40 items
+      if (q) {
+        const matchedTools = TOOLS.filter(t =>
+          (t.title + " " + t.desc + " " + t.category).toLowerCase().includes(q)
+        );
+        const matchedPrompts = PROMPTS.filter(p =>
+          (p.title + " " + p.desc + " " + p.previewTag + " " + p.content).toLowerCase().includes(q)
+        );
+        const total = matchedTools.length + matchedPrompts.length;
+
+        appMain.innerHTML = `
+          <section class="hero">
+            <div class="hero-badge">Global Search</div>
+            <h1>Search <span>TechHub</span></h1>
+            <div class="search-box">
+              <input type="text" id="globalSearch" class="search-input" value="${escapeHtml(searchQuery)}" placeholder="Search 32 AI tools &amp; 8 photo prompts..." />
+              <button id="clearSearchBtn" class="clear-search-btn visible">Clear</button>
+            </div>
+          </section>
+          <div class="section-head">
+            <div>
+              <h2>Search Results (${total})</h2>
+              <p class="section-sub">Matching tools and photo prompts for "${escapeHtml(searchQuery)}"</p>
+            </div>
+          </div>
+          <section class="grid">
+            ${
+              total === 0
+                ? `<div class="empty">No matching tools or photo prompts found. Try a different keyword.</div>`
+                : matchedTools.map(renderToolCard).join("") + matchedPrompts.map(renderPromptCard).join("")
+            }
+          </section>
+        `;
+        bindSearchInput(true);
         return;
       }
 
-      grid.innerHTML = filtered.map(item => {
-        const idx = techHubData.indexOf(item);
-        if (item.type === "Prompt") {
-          return `
-            <article class="card">
-              <div class="demo ${item.styleClass}">
-                <div class="demo-fb"><strong>${item.previewTag}</strong><span>Demo Result Preview</span></div>
-                <img src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.style.display='none'" />
-                <span class="demo-lbl">Demo Result</span>
-              </div>
-              <div class="meta">
-                <h2>${item.title}</h2>
-                <div class="tags"><span class="badge b-prompt">Photo Prompt</span><span class="cat">${item.previewTag}</span></div>
-              </div>
-              <p class="desc">${item.desc}</p>
-              <div class="pbox">${item.content}</div>
-              <div class="actions"><button class="btn btn-p" onclick="handleCopy(${idx})">Copy Prompt</button></div>
-            </article>`;
-        }
-        const logo = `https://www.google.com/s2/favicons?domain=${item.domain}&sz=128`;
-        return `
-          <article class="card">
-            <div class="tool-head">
-              <div class="logo-box"><img src="${logo}" alt="${item.title}" loading="lazy" onerror="this.parentElement.textContent='${item.title[0]}'" /></div>
-              <div class="meta">
-                <h2>${item.title}</h2>
-                <div class="tags"><span class="badge b-tool">Free Tool</span><span class="cat">${item.category}</span></div>
-              </div>
-            </div>
-            <p class="desc">${item.desc}</p>
-            <div class="actions">
-              <a class="btn btn-p" href="${item.url}" target="_blank" rel="noopener">Visit Tool</a>
-              <button class="btn" onclick="handleCopy(${idx})">Copy Link</button>
-            </div>
-          </article>`;
-      }).join("");
+      // Standard Home Overview Page
+      const featuredTools = TOOLS.filter(t => t.featured).slice(0, 4);
+
+      appMain.innerHTML = `
+        <section class="hero">
+          <div class="hero-badge">32 Free Tools &bull; 8 Visual Prompts</div>
+          <h1>Discover <span>AI Tools</span> &amp; Prompts</h1>
+          <p>Browse curated free tools by category or explore viral AI photo-editing prompts — fast, clean, and mobile-first.</p>
+          <div class="search-box">
+            <input type="text" id="globalSearch" class="search-input" value="" placeholder="Search coding, Gemini, bokeh, sunset, video..." />
+            <button id="clearSearchBtn" class="clear-search-btn">Clear</button>
+          </div>
+        </section>
+
+        <div class="section-head">
+          <div>
+            <h2>Browse Categories</h2>
+            <p class="section-sub">Jump directly to any dedicated section</p>
+          </div>
+        </div>
+        <section class="cat-grid">
+          ${CATEGORIES.map(c => `
+            <button class="cat-card" onclick="navigateTo('${c.name}')">
+              <div class="cat-icon">${c.icon}</div>
+              <h3>${c.name}</h3>
+              <span>${c.count} ${c.label} &rarr;</span>
+            </button>
+          `).join("")}
+        </section>
+
+        <div class="section-head">
+          <div>
+            <h2>Featured Free Tools</h2>
+            <p class="section-sub">Most popular picks to get started</p>
+          </div>
+          <button class="link-btn" onclick="navigateTo('AI Chat')">View All &rarr;</button>
+        </div>
+        <section class="grid">
+          ${featuredTools.map(renderToolCard).join("")}
+        </section>
+
+        <div class="section-head">
+          <div>
+            <h2>Trending Photo Prompts</h2>
+            <p class="section-sub">Visual AI editing styles with demo previews</p>
+          </div>
+        </div>
+        <div class="teaser-banner">
+          <h3>Golden Hour, DSLR Bokeh, Sunset Sky &amp; More</h3>
+          <p>Open our dedicated Photo Prompts gallery to preview 8 viral AI photo-editing styles and copy any prompt in one tap.</p>
+          <button class="teaser-cta" onclick="navigateTo('Photo Prompts')">Explore Photo Prompts &rarr;</button>
+        </div>
+      `;
+
+      bindSearchInput(false);
     }
 
-    window.handleCopy = idx => {
-      const item = techHubData[idx];
-      copyText(item.type === "Prompt" ? item.content : item.url, item.type === "Prompt" ? "Photo prompt copied!" : "Tool link copied!");
+    function renderCategoryPage(categoryName) {
+      const isPrompts = categoryName === "Photo Prompts";
+      const list = isPrompts
+        ? PROMPTS
+        : TOOLS.filter(t => t.category === categoryName);
+
+      const start = (pageNumber - 1) * ITEMS_PER_PAGE;
+      const paged = list.slice(start, start + ITEMS_PER_PAGE);
+
+      appMain.innerHTML = `
+        <div class="section-head" style="margin-top: 4px;">
+          <div>
+            <h2>${categoryName}</h2>
+            <p class="section-sub">Showing ${start + 1}–${Math.min(start + ITEMS_PER_PAGE, list.length)} of ${list.length} ${isPrompts ? "visual prompts" : "free tools"}</p>
+          </div>
+          <button class="link-btn" onclick="navigateTo('Home')">&larr; Home</button>
+        </div>
+        <section class="grid">
+          ${paged.map(item => (isPrompts ? renderPromptCard(item) : renderToolCard(item))).join("")}
+        </section>
+        ${renderPagination(list.length)}
+      `;
+    }
+
+    function renderSavedPage() {
+      const savedTools = TOOLS.filter(t => savedIds.has(t.id));
+      const savedPrompts = PROMPTS.filter(p => savedIds.has(p.id));
+      const total = savedTools.length + savedPrompts.length;
+
+      appMain.innerHTML = `
+        <div class="section-head" style="margin-top: 4px;">
+          <div>
+            <h2>Saved Bookmarks (${total})</h2>
+            <p class="section-sub">Your favorite tools and prompts saved on this device</p>
+          </div>
+          <button class="link-btn" onclick="navigateTo('Home')">&larr; Home</button>
+        </div>
+        <section class="grid">
+          ${
+            total === 0
+              ? `<div class="empty">You haven't saved any tools or prompts yet. Tap the heart icon on any card to bookmark it here.</div>`
+              : savedTools.map(renderToolCard).join("") + savedPrompts.map(renderPromptCard).join("")
+          }
+        </section>
+      `;
+    }
+
+    function renderPage() {
+      if (currentPage === "Home") {
+        renderHome();
+      } else if (currentPage === "Saved") {
+        renderSavedPage();
+      } else {
+        renderCategoryPage(currentPage);
+      }
+    }
+
+    function bindSearchInput(keepFocus) {
+      const input = document.getElementById("globalSearch");
+      const clearBtn = document.getElementById("clearSearchBtn");
+      if (!input) return;
+
+      if (keepFocus) {
+        input.focus();
+        input.setSelectionRange(input.value.length, input.value.length);
+      }
+
+      input.addEventListener("input", e => {
+        searchQuery = e.target.value;
+        renderHome();
+      });
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          searchQuery = "";
+          renderHome();
+        });
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    // =========================================
+    // GLOBAL WINDOW HANDLERS
+    // =========================================
+    window.navigateTo = navigateTo;
+
+    window.changePage = function(newPage) {
+      pageNumber = newPage;
+      renderPage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
-    filterBar.addEventListener("click", e => {
-      if (!e.target.classList.contains("chip")) return;
-      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      e.target.classList.add("active");
-      activeCategory = e.target.dataset.cat;
-      render();
+    window.toggleSave = function(id) {
+      if (savedIds.has(id)) {
+        savedIds.delete(id);
+        showToast("Removed from Saved");
+      } else {
+        savedIds.add(id);
+        showToast("Saved to Bookmarks!");
+      }
+      persistSaved();
+      renderPage();
+    };
+
+    window.copyById = function(id) {
+      const tool = TOOLS.find(t => t.id === id);
+      if (tool) {
+        copyText(tool.url, "Tool link copied!");
+        return;
+      }
+      const prompt = PROMPTS.find(p => p.id === id);
+      if (prompt) {
+        copyText(prompt.content, "Photo prompt copied!");
+      }
+    };
+
+    // =========================================
+    // THREE-DOTS MENU & MODALS
+    // =========================================
+    function closeDropdown() {
+      dropdownMenu.classList.remove("open");
+      dotsBtn.setAttribute("aria-expanded", "false");
+    }
+
+    dotsBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      const isOpen = dropdownMenu.classList.toggle("open");
+      dotsBtn.setAttribute("aria-expanded", String(isOpen));
     });
 
-    searchInput.addEventListener("input", render);
+    document.addEventListener("click", e => {
+      if (!dropdownMenu.contains(e.target) && e.target !== dotsBtn) {
+        closeDropdown();
+      }
+    });
 
-    function applyTheme(t) {
-      document.documentElement.setAttribute("data-theme", t);
-      themeToggle.textContent = t === "dark" ? "Light Mode" : "Dark Mode";
-      localStorage.setItem("techhub_theme", t);
+    function openModal(title, htmlContent) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = htmlContent;
+      modalBackdrop.classList.add("open");
     }
-    applyTheme(localStorage.getItem("techhub_theme") || "dark");
-    themeToggle.addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
-    render();
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+    }
+
+    modalCloseBtn.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", e => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    // Menu Item Actions
+    document.getElementById("menuSavedBtn").addEventListener("click", () => {
+      closeDropdown();
+      navigateTo("Saved");
+    });
+
+    document.getElementById("menuThemeBtn").addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+      closeDropdown();
+    });
+
+    document.getElementById("menuShareBtn").addEventListener("click", () => {
+      closeDropdown();
+      const shareData = {
+        title: "TechHub — Free AI Tools & Visual Prompts",
+        text: "Check out TechHub for 32+ free AI tools and viral photo-editing prompts!",
+        url: window.location.href
+      };
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+      } else {
+        copyText(window.location.href, "Website link copied!");
+      }
+    });
+
+    document.getElementById("menuAboutBtn").addEventListener("click", () => {
+      closeDropdown();
+      openModal("About TechHub", `
+        <p><strong>TechHub</strong> is a fast, mobile-first directory of free AI tools, developer resources, study apps, and visual photo-editing prompts.</p>
+        <p>Our goal is to help students, creators, and developers discover the best free web tools in seconds — with zero logins and clean navigation.</p>
+      `);
+    });
+
+    document.getElementById("menuPrivacyBtn").addEventListener("click", () => {
+      closeDropdown();
+      openModal("Privacy Policy", `
+        <p>TechHub respects your privacy. We do not require user accounts, nor do we collect personal information such as your name, email, or phone number on our servers.</p>
+        <p><strong>Local Storage:</strong> Your theme preference (Dark/Light mode) and Saved Bookmarks are stored locally in your browser.</p>
+        <p><strong>External Links &amp; Ads:</strong> TechHub links to third-party AI websites and may display third-party advertisements (such as Google AdSense) that use cookies to serve relevant ads. You can manage cookie preferences in your browser settings at any time.</p>
+      `);
+    });
+
+    document.getElementById("menuSuggestBtn").addEventListener("click", () => {
+      closeDropdown();
+      openModal("Suggest a Tool", `
+        <p>Know an awesome free AI tool or photo prompt? Share it below.</p>
+        <form id="suggestForm">
+          <div class="form-group">
+            <label for="sName">Tool or Prompt Name</label>
+            <input type="text" id="sName" class="form-control" placeholder="e.g. Leonardo AI" required />
+          </div>
+          <div class="form-group">
+            <label for="sUrl">Website URL</label>
+            <input type="url" id="sUrl" class="form-control" placeholder="https://example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="sCat">Category</label>
+            <select id="sCat" class="form-control">
+              <option>Coding</option>
+              <option>AI Chat</option>
+              <option>Image &amp; Video</option>
+              <option>Study</option>
+              <option>Audio &amp; Design</option>
+              <option>Photo Prompts</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Submit Suggestion</button>
+        </form>
+      `);
+
+      const form = document.getElementById("suggestForm");
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        closeModal();
+        showToast("Thanks! Suggestion received.");
+      });
+    });
+
+    // Header Nav & Logo Clicks
+    pageNav.addEventListener("click", e => {
+      const btn = e.target.closest(".nav-pill");
+      if (!btn) return;
+      navigateTo(btn.dataset.page);
+    });
+
+    logoBtn.addEventListener("click", () => navigateTo("Home"));
+
+    // =========================================
+    // INITIALIZE APP
+    // =========================================
+    let savedTheme = "dark";
+    try {
+      savedTheme = localStorage.getItem("techhub_theme") || "dark";
+    } catch (e) {}
+
+    applyTheme(savedTheme);
+    updateSavedBadge();
+    renderPage();
   </script>
 </body>
 </html>
