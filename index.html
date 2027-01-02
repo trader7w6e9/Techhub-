@@ -1,909 +1,300 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
-<head> 
+<head>
   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0BKYVB5WRQ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-0BKYVB5WRQ');
-</script>
-  
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TechHub — 62+ Free AI Tools &amp; Viral Photo Prompts</title>
-  <meta name="description" content="Discover 62+ curated free AI tools for coding, chat, image & video, study, audio, and productivity plus 10 ready-to-use viral photo-editing prompts." />
-
-  <!-- Glowing SVG Favicon (TH Logo) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070b14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='27' fill='url(%23g)'%3ETH%3C/text%3E%3C/svg%3E" />
-
-  <!-- Open Graph Meta Tags (WhatsApp / Instagram / Social Previews) -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="TechHub — 62+ Free AI Tools &amp; Viral Photo Prompts" />
-  <meta property="og:description" content="All the best free AI tools for coding, study, image/video, and design plus copy-paste viral photo prompts in one fast web app." />
-  <meta property="og:site_name" content="TechHub" />
-  <meta property="og:image" content="https://placehold.co/1200x630/0b1120/38bdf8?text=TechHub+%E2%80%A2+62%2B+Free+AI+Tools" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="TechHub — 62+ Free AI Tools &amp; Viral Photo Prompts" />
-  <meta name="twitter:description" content="All the best free AI tools and viral photo-editing prompts in one place. No login required." />
-
-  <!-- Google Font: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0BKYVB5WRQ"></script>
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-        }
-      }
-    };
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0BKYVB5WRQ');
   </script>
 
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechHub — Flagship Free AI Tools & Viral Prompts</title>
   <style>
-    /* Hide horizontal scrollbars for tab navigation */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Smooth card hover & animations */
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    :root {
+      --bg: #07090f;
+      --surface: rgba(16, 23, 42, 0.76);
+      --surface-2: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f6fc;
+      --muted: #9aa7bd;
+      --cyan: #00f5d4;
+      --violet: #8b5cf6;
+      --amber: #fbbf24;
     }
-    .animate-card {
-      animation: fadeInUp 0.28s ease-out both;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(0, 245, 212, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(139, 92, 246, 0.22), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
     }
-
-    /* Custom scrollbar for prompt text box */
-    .prompt-scroll::-webkit-scrollbar { width: 5px; }
-    .prompt-scroll::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.35);
-      border-radius: 9999px;
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 18px 16px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      position: sticky; top: 10px; z-index: 20;
+      padding: 12px 16px; border-radius: 18px;
+      background: rgba(7, 9, 15, 0.78); backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
     }
-
-    /* Rich gradient previews for Photo Prompts */
-    .grad-golden { background: radial-gradient(circle at 80% 20%, #fde047, #f59e0b 35%, #9a3412 72%, #1c1917); }
-    .grad-bw { background: linear-gradient(135deg, #f8fafc 0%, #64748b 38%, #1e293b 72%, #020617 100%); }
-    .grad-bokeh { background: radial-gradient(circle at 20% 28%, rgba(56,189,248,0.75), transparent 28%), radial-gradient(circle at 78% 24%, rgba(251,191,36,0.65), transparent 28%), radial-gradient(circle at 60% 78%, rgba(168,85,247,0.55), transparent 32%), linear-gradient(135deg, #0f172a, #1e293b); }
-    .grad-sunset { background: linear-gradient(180deg, #3b0764 0%, #9d174d 38%, #ea580c 72%, #fbbf24 100%); }
-    .grad-cyber { background: linear-gradient(135deg, #ec4899 0%, #6366f1 48%, #06b6d4 100%); }
-    .grad-vintage { background: linear-gradient(135deg, #d97706 0%, #92400e 45%, #451a03 100%); }
-    .grad-minimal { background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 50%, #334155 100%); }
-    .grad-rainy { background: linear-gradient(160deg, #0f172a 0%, #1e3a5f 48%, #38bdf8 100%); }
-    .grad-coffee { background: linear-gradient(135deg, #78350f 0%, #b45309 48%, #fde68a 100%); }
-    .grad-motion { background: repeating-linear-gradient(112deg, #1e1b4b 0px, #312e81 18px, #4f46e5 34px, #0f172a 58px); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.3px; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #05070c; font-weight: 900;
+    }
+    .pill {
+      font-size: 12px; padding: 6px 11px; border-radius: 999px;
+      border: 1px solid rgba(0, 245, 212, 0.35); color: var(--cyan); background: rgba(0, 245, 212, 0.08);
+    }
+    .hero {
+      margin-top: 18px; padding: 26px 22px; border-radius: 26px;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(139,92,246,0.14), rgba(7,9,15,0.88) 45%, rgba(0,245,212,0.1));
+    }
+    .hero h1 { font-size: clamp(28px, 5vw, 46px); line-height: 1.08; margin: 12px 0; }
+    .grad {
+      background: linear-gradient(90deg, var(--cyan), #7dd3fc, var(--violet));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); max-width: 620px; font-size: 15px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn {
+      border: 0; border-radius: 13px; padding: 11px 16px; font-weight: 700; cursor: pointer; font-size: 14px;
+    }
+    .btn-primary { background: linear-gradient(90deg, var(--cyan), #38bdf8); color: #050811; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .spotlight { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+    .spot {
+      padding: 15px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .spot small { color: var(--amber); font-weight: 700; text-transform: uppercase; font-size: 11px; }
+    .spot h3 { margin: 6px 0 4px; font-size: 16px; }
+    .spot p { color: var(--muted); font-size: 13px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 14px; }
+    .search, .select {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 14px; font-size: 14px; outline: none;
+    }
+    .search { flex: 1; min-width: 220px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+    .card {
+      position: relative; padding: 18px; border-radius: 20px;
+      background: var(--surface); border: 1px solid var(--border);
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 245, 212, 0.5);
+      box-shadow: 0 14px 34px rgba(0, 245, 212, 0.08);
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
+    .b-trend { background: rgba(139, 92, 246, 0.22); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.45); }
+    .b-cat { background: var(--surface-2); color: var(--muted); }
+    .card h3 { font-size: 17px; margin-top: 8px; }
+    .card p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .card-foot { display: flex; gap: 8px; }
+    .link-btn {
+      flex: 1; text-align: center; text-decoration: none; padding: 10px 12px; border-radius: 12px;
+      font-weight: 700; font-size: 13px; background: rgba(0,245,212,0.12); color: var(--cyan);
+      border: 1px solid rgba(0,245,212,0.3);
+    }
+    .save-btn {
+      padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); cursor: pointer; font-size: 13px;
+    }
+    .prompts { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+    .prompt-card { padding: 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); }
+    .prompt-text {
+      margin: 10px 0; padding: 11px; border-radius: 12px; font-size: 13px; color: #dbeafe;
+      background: rgba(2, 6, 23, 0.72); border: 1px dashed rgba(139, 92, 246, 0.45);
+    }
+    .dock {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 6px; padding: 8px; border-radius: 999px; z-index: 30;
+      background: rgba(9, 13, 24, 0.9); backdrop-filter: blur(16px); border: 1px solid var(--border);
+    }
+    .dock button {
+      background: transparent; color: var(--muted); border: 0; padding: 9px 14px;
+      border-radius: 999px; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .dock button.active { background: var(--cyan); color: #050811; }
+    .toast {
+      position: fixed; top: 76px; right: 18px; z-index: 50; padding: 10px 14px;
+      border-radius: 12px; background: #0f172a; color: var(--cyan); border: 1px solid var(--cyan);
+      font-size: 13px; font-weight: 700; opacity: 0; transform: translateY(-8px); transition: .2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-[#070b14] dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-200 selection:bg-sky-500 selection:text-white">
+<body>
+  <div class="toast" id="toast">Copied!</div>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand"><div class="logo">TH</div><span>TechHub</span></div>
+      <span class="pill" id="countPill">Loading...</span>
+    </header>
 
-  <!-- Sticky Glassmorphic Header -->
-  <header class="sticky top-0 z-50 bg-white/80 dark:bg-[#070b14]/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <!-- Brand Logo -->
-      <button id="logoBtn" class="flex items-center gap-2 shrink-0 focus:outline-none group" aria-label="TechHub Home">
-        <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-white font-extrabold text-sm shadow-lg shadow-sky-500/25 group-hover:scale-105 transition-transform">TH</span>
-        <span class="text-lg font-extrabold tracking-tight">
-          Tech<span class="bg-gradient-to-r from-sky-400 to-indigo-500 bg-clip-text text-transparent">Hub</span>
-        </span>
-      </button>
-
-      <!-- Live Search Bar -->
-      <div class="relative flex-1 max-w-md">
-        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
-        </svg>
-        <input
-          id="searchInput"
-          type="text"
-          placeholder="Search 62+ tools & prompts..."
-          class="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/60 focus:border-sky-500 transition-all placeholder:text-slate-400"
-        />
-        <button id="clearSearchBtn" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 items-center justify-center text-sm font-bold" aria-label="Clear search">&times;</button>
+    <section class="hero" id="topSection">
+      <span class="pill">Obsidian × Cyan-Mint × Violet Edition</span>
+      <h1>Every Free AI Tool, <span class="grad">Zero Clutter.</span></h1>
+      <p>Curated directory of free AI tools and copy-ready prompts built for fast mobile discovery.</p>
+      <div class="actions">
+        <button class="btn btn-primary" id="rouletteBtn">🎲 Random AI Tool</button>
+        <button class="btn btn-ghost" id="shareBtn">Copy Site Link</button>
       </div>
-
-      <!-- Three-Dots (⋮) Menu -->
-      <div class="relative shrink-0">
-        <button id="dotsBtn" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center hover:border-sky-500/50 transition-colors focus:outline-none" aria-label="Open Menu" aria-expanded="false">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-            <circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/>
-          </svg>
-        </button>
-
-        <!-- Dropdown Panel -->
-        <div id="dropdownMenu" class="hidden absolute right-0 mt-2 w-60 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl shadow-black/25 dark:shadow-black/60 p-1.5 z-50">
-          <button id="menuSavedBtn" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            <span class="flex items-center gap-2.5"><span>&#9733;</span> Saved Bookmarks</span>
-            <span id="savedCountBadge" class="px-2 py-0.5 rounded-full text-xs font-bold bg-gradient-to-r from-sky-500 to-indigo-500 text-white">0</span>
-          </button>
-
-          <button id="menuThemeBtn" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            <span id="themeIcon">&#9728;&#65039;</span>
-            <span id="themeLabel">Light Mode</span>
-          </button>
-
-          <a href="https://www.instagram.com/32shivu_123?bqrl=MWg4ZGt3MGw3a2c3Yw==" target="_blank" rel="noopener noreferrer" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-pink-600 dark:text-pink-400">
-            <span>&#128247;</span>
-            <span>Follow on Instagram</span>
-          </a>
-
-          <button id="menuShareBtn" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            <span>&#10148;</span>
-            <span>Share TechHub</span>
-          </button>
-
-          <div class="my-1 border-t border-slate-200 dark:border-slate-800"></div>
-
-          <button id="menuAboutBtn" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            <span>&#8505;&#65039;</span>
-            <span>About TechHub</span>
-          </button>
-
-          <button id="menuPrivacyBtn" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            <span>&#128274;</span>
-            <span>Privacy Policy</span>
-          </button>
-
-          <button id="menuSuggestBtn" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            <span>&#10133;</span>
-            <span>Suggest a Tool</span>
-          </button>
-        </div>
+      <div class="spotlight">
+        <div class="spot"><small>Spotlight</small><h3>Tool of the Day</h3><p id="spotTool">Tap roulette or browse below.</p></div>
+        <div class="spot"><small>Fastest Workflow</small><h3>1-Tap Prompt Vault</h3><p>Copy tested prompts without leaving the page.</p></div>
+        <div class="spot"><small>Personal Stack</small><h3>Saved Favorites</h3><p id="savedCountText">0 tools bookmarked on this device.</p></div>
       </div>
-    </div>
+    </section>
 
-    <!-- Category / Page Navigation Tabs -->
-    <nav class="border-t border-slate-200/70 dark:border-slate-800/70 bg-slate-50/70 dark:bg-[#070b14]/60">
-      <div id="categoryNav" class="max-w-6xl mx-auto px-4 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <button data-page="Home" class="nav-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all">Home</button>
-        <button data-page="Coding" class="nav-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all">Coding</button>
-        <button data-page="AI Chat" class="nav-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all">AI Chat</button>
-        <button data-page="Image & Video" class="nav-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all">Image &amp; Video</button>
-        <button data-page="Study" class="nav-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all">Study</button>
-        <button data-page="Audio & Design" class="nav-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all">Audio &amp; Design</button>
-        <button data-page="Productivity" class="nav-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all">Productivity</button>
-        <button data-page="Photo Prompts" class="nav-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all">Photo Prompts</button>
+    <section id="toolsSection">
+      <div class="controls">
+        <input class="search" id="searchInput" type="search" placeholder="Search AI tools by name or use case..." />
+        <select class="select" id="categorySelect">
+          <option value="all">All Categories</option>
+          <option value="Writing">Writing</option>
+          <option value="Image">Image</option>
+          <option value="Video">Video</option>
+          <option value="Coding">Coding</option>
+          <option value="Study">Study</option>
+        </select>
       </div>
-    </nav>
-  </header>
+      <div class="grid" id="toolsGrid"></div>
+    </section>
 
-  <!-- Main Content Area -->
-  <main id="appMain" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8"></main>
-
-  <!-- Instagram Follow Banner Above Footer -->
-  <section class="max-w-6xl w-full mx-auto px-4 mb-6">
-    <div class="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-pink-500/15 via-purple-500/15 to-sky-500/15 border border-pink-500/30 dark:border-pink-400/25 backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
-      <div class="text-center sm:text-left">
-        <h3 class="text-lg sm:text-xl font-extrabold tracking-tight">Follow <span class="text-pink-600 dark:text-pink-400">@32shivu_123</span> on Instagram</h3>
-        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Get daily free AI tools, hidden websites, and viral photo-editing prompts straight on your feed.</p>
-      </div>
-      <a
-        href="https://www.instagram.com/32shivu_123?bqrl=MWg4ZGt3MGw3a2c3Yw=="
-        target="_blank"
-        rel="noopener noreferrer"
-        class="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-bold text-sm text-white bg-gradient-to-r from-amber-500 via-pink-500 to-purple-600 hover:opacity-95 active:scale-95 transition-all shadow-lg shadow-pink-500/30"
-      >
-        <span>Follow on Instagram</span>
-        <span>&#8599;</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="border-t border-slate-200 dark:border-slate-800 py-5 px-4 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-    TechHub &copy; 2027 &bull; 62+ Free AI Tools &amp; 10 Viral Photo Prompts &bull; Curated for creators &amp; students
-  </footer>
-
-  <!-- Reusable Modal -->
-  <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[85vh] flex flex-col">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
-        <h3 id="modalTitle" class="text-base font-extrabold">Modal</h3>
-        <button id="modalCloseBtn" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-lg font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">&times;</button>
-      </div>
-      <div id="modalBody" class="p-5 overflow-y-auto text-sm text-slate-600 dark:text-slate-300 space-y-3"></div>
-    </div>
+    <section id="promptsSection">
+      <div class="controls"><h2 style="font-size:20px;">Viral Prompts Vault</h2></div>
+      <div class="prompts" id="promptsGrid"></div>
+    </section>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs sm:text-sm font-bold shadow-xl border border-sky-500/40 opacity-0 pointer-events-none transition-all duration-200 translate-y-4">
-    Copied!
-  </div>
+  <nav class="dock">
+    <button class="active" data-go="toolsSection">Tools</button>
+    <button data-go="promptsSection">Prompts</button>
+    <button id="savedFilterBtn">Saved</button>
+  </nav>
 
   <script>
-    // =========================================================
-    // 62 CURATED FREE AI TOOLS
-    // =========================================================
+    // Replace/expand with your full 62+ tools array & 10 prompts
     const TOOLS = [
-      // CODING (12)
-      { id: "c-codepen", title: "CodePen", category: "Coding", domain: "codepen.io", url: "https://codepen.io", desc: "Online frontend playground to build, test, and preview HTML, CSS, and JavaScript live." },
-      { id: "c-replit", title: "Replit", category: "Coding", domain: "replit.com", url: "https://replit.com", badge: "Trending", desc: "Cloud IDE with AI Agent to code, collaborate, and deploy apps from any device." },
-      { id: "c-copilot", title: "GitHub Copilot Free", category: "Coding", domain: "github.com", url: "https://github.com/features/copilot", badge: "Trending", desc: "AI pair programmer integrated into VS Code and GitHub with a free monthly plan." },
-      { id: "c-cursor", title: "Cursor", category: "Coding", domain: "cursor.com", url: "https://cursor.com", badge: "Trending", desc: "AI-first code editor designed to write, edit, and debug entire codebases faster." },
-      { id: "c-windsurf", title: "Windsurf", category: "Coding", domain: "codeium.com", url: "https://codeium.com/windsurf", badge: "New", desc: "Agentic AI IDE with fast autocomplete and deep multi-file codebase understanding." },
-      { id: "c-stackblitz", title: "StackBlitz", category: "Coding", domain: "stackblitz.com", url: "https://stackblitz.com", desc: "Instant browser-based dev environments powered by WebContainers with zero setup." },
-      { id: "c-codesandbox", title: "CodeSandbox", category: "Coding", domain: "codesandbox.io", url: "https://codesandbox.io", desc: "Cloud development workspace for rapid prototyping and team code collaboration." },
-      { id: "c-glitch", title: "Glitch", category: "Coding", domain: "glitch.com", url: "https://glitch.com", desc: "Simple community platform to remix, build, and host free web apps instantly." },
-      { id: "c-v0", title: "v0 by Vercel", category: "Coding", domain: "v0.dev", url: "https://v0.dev", badge: "Trending", desc: "Generate modern React & Tailwind UI components from plain text prompts." },
-      { id: "c-bolt", title: "Bolt.new", category: "Coding", domain: "bolt.new", url: "https://bolt.new", badge: "Trending", desc: "Prompt, run, edit, and deploy full-stack web apps directly in your browser." },
-      { id: "c-leetcode", title: "LeetCode", category: "Coding", domain: "leetcode.com", url: "https://leetcode.com", desc: "Practice coding interview problems, algorithms, and data structures worldwide." },
-      { id: "c-fcc", title: "freeCodeCamp", category: "Coding", domain: "freecodecamp.org", url: "https://www.freecodecamp.org", desc: "Learn web development, Python, and data science with 100% free interactive projects." },
-
-      // AI CHAT (10)
-      { id: "a-gemini", title: "Google Gemini", category: "AI Chat", domain: "gemini.google.com", url: "https://gemini.google.com/", badge: "Trending", desc: "Fast multimodal AI assistant for coding, study notes, research, and photo prompts." },
-      { id: "a-chatgpt", title: "ChatGPT", category: "AI Chat", domain: "chatgpt.com", url: "https://chatgpt.com", badge: "Trending", desc: "Popular AI assistant for writing, brainstorming, coding, and image generation." },
-      { id: "a-claude", title: "Claude", category: "AI Chat", domain: "claude.ai", url: "https://claude.ai", badge: "Trending", desc: "Helpful AI known for natural writing, clean code, and long document analysis." },
-      { id: "a-perplexity", title: "Perplexity", category: "AI Chat", domain: "perplexity.ai", url: "https://www.perplexity.ai", badge: "Trending", desc: "Real-time AI answer engine delivering fast web research with cited sources." },
-      { id: "a-deepseek", title: "DeepSeek", category: "AI Chat", domain: "chat.deepseek.com", url: "https://chat.deepseek.com", badge: "New", desc: "Powerful open-weight reasoning AI excelling at math, logic, and coding tasks." },
-      { id: "a-grok", title: "Grok", category: "AI Chat", domain: "grok.com", url: "https://grok.com", badge: "New", desc: "Conversational AI with real-time awareness and built-in image creation." },
-      { id: "a-copilot", title: "Microsoft Copilot", category: "AI Chat", domain: "copilot.microsoft.com", url: "https://copilot.microsoft.com", desc: "Free everyday AI companion for web search, drafting, and image creation." },
-      { id: "a-hfchat", title: "HuggingChat", category: "AI Chat", domain: "huggingface.co", url: "https://huggingface.co/chat", desc: "Free open-source AI chat interface supporting top community language models." },
-      { id: "a-poe", title: "Poe", category: "AI Chat", domain: "poe.com", url: "https://poe.com", desc: "Chat with multiple leading AI models and custom bots from one clean app." },
-      { id: "a-mistral", title: "Mistral Le Chat", category: "AI Chat", domain: "chat.mistral.ai", url: "https://chat.mistral.ai", badge: "New", desc: "Blazing-fast AI assistant with web search, canvas editing, and code tools." },
-
-      // IMAGE & VIDEO (14)
-      { id: "i-canva", title: "Canva AI", category: "Image & Video", domain: "canva.com", url: "https://www.canva.com", badge: "Trending", desc: "Design thumbnails, Reels, posters, and social posts with AI magic tools." },
-      { id: "i-leonardo", title: "Leonardo AI", category: "Image & Video", domain: "leonardo.ai", url: "https://leonardo.ai", badge: "Trending", desc: "Create high-detail AI art, portraits, and assets with daily free credits." },
-      { id: "i-ideogram", title: "Ideogram", category: "Image & Video", domain: "ideogram.ai", url: "https://ideogram.ai", badge: "Trending", desc: "Generate stunning AI images, logos, and posters with crisp, accurate text." },
-      { id: "i-playground", title: "Playground AI", category: "Image & Video", domain: "playground.com", url: "https://playground.com", desc: "Create aesthetic graphics, stickers, and social visuals from easy templates." },
-      { id: "i-clipdrop", title: "Clipdrop", category: "Image & Video", domain: "clipdrop.co", url: "https://clipdrop.co", desc: "Handy AI toolkit for relighting photos, removing objects, and background swaps." },
-      { id: "i-removebg", title: "Remove.bg", category: "Image & Video", domain: "remove.bg", url: "https://www.remove.bg", desc: "Remove any image background cleanly in 5 seconds with one-click AI." },
-      { id: "i-photopea", title: "Photopea", category: "Image & Video", domain: "photopea.com", url: "https://www.photopea.com", desc: "Free browser-based Photoshop alternative supporting PSD, PNG, and pro layers." },
-      { id: "i-capcut", title: "CapCut", category: "Image & Video", domain: "capcut.com", url: "https://www.capcut.com", badge: "Trending", desc: "Online video editor packed with auto-captions, templates, and viral Reel effects." },
-      { id: "i-runway", title: "Runway", category: "Image & Video", domain: "runwayml.com", url: "https://runwayml.com", desc: "Creative AI video studio for text-to-video, motion brush, and VFX editing." },
-      { id: "i-pika", title: "Pika", category: "Image & Video", domain: "pika.art", url: "https://pika.art", desc: "Turn text prompts and still photos into playful, dynamic animated clips." },
-      { id: "i-kling", title: "Kling AI", category: "Image & Video", domain: "klingai.com", url: "https://klingai.com", badge: "New", desc: "Next-gen AI video generator producing smooth, realistic motion from images." },
-      { id: "i-hailuo", title: "Hailuo AI", category: "Image & Video", domain: "hailuoai.video", url: "https://hailuoai.video", badge: "New", desc: "MiniMax AI video creator known for expressive cinematic motion clips." },
-      { id: "i-luma", title: "Luma Dream Machine", category: "Image & Video", domain: "lumalabs.ai", url: "https://lumalabs.ai/dream-machine", desc: "Generate realistic, high-quality video clips quickly from simple prompts." },
-      { id: "i-upscale", title: "Upscale.media", category: "Image & Video", domain: "upscale.media", url: "https://www.upscale.media", desc: "Enhance and upscale blurry or low-resolution photos into sharp HD automatically." },
-
-      // STUDY (10)
-      { id: "s-notebooklm", title: "NotebookLM", category: "Study", domain: "notebooklm.google.com", url: "https://notebooklm.google.com", badge: "Trending", desc: "Turn PDFs and class notes into instant study guides and podcast summaries." },
-      { id: "s-khanmigo", title: "Khanmigo", category: "Study", domain: "khanacademy.org", url: "https://www.khanacademy.org/khan-labs", desc: "AI-powered tutor from Khan Academy guiding you step-by-step through tough topics." },
-      { id: "s-quizlet", title: "Quizlet", category: "Study", domain: "quizlet.com", url: "https://quizlet.com", desc: "Smart flashcards, active recall quizzes, and practice tests for faster learning." },
-      { id: "s-wolfram", title: "Wolfram Alpha", category: "Study", domain: "wolframalpha.com", url: "https://www.wolframalpha.com", desc: "Computational engine for step-by-step math, physics, and chemistry solutions." },
-      { id: "s-photomath", title: "Photomath", category: "Study", domain: "photomath.com", url: "https://photomath.com", desc: "Scan math problems to get clear, easy-to-follow step-by-step explanations." },
-      { id: "s-consensus", title: "Consensus", category: "Study", domain: "consensus.app", url: "https://consensus.app", badge: "New", desc: "AI search engine that pulls evidence-based answers from scientific papers." },
-      { id: "s-semantic", title: "Semantic Scholar", category: "Study", domain: "semanticscholar.org", url: "https://www.semanticscholar.org", desc: "Free AI-backed research tool for discovering and summarizing academic papers." },
-      { id: "s-turbolearn", title: "Turbolearn AI", category: "Study", domain: "turbolearn.ai", url: "https://www.turbolearn.ai", badge: "New", desc: "Convert lecture videos, PDFs, or audio into neat notes, quizzes, and flashcards." },
-      { id: "s-mindgrasp", title: "Mindgrasp", category: "Study", domain: "mindgrasp.ai", url: "https://mindgrasp.ai", desc: "Upload study material and generate instant summaries, quizzes, and key takeaways." },
-      { id: "s-gamma", title: "Gamma", category: "Study", domain: "gamma.app", url: "https://gamma.app", badge: "Trending", desc: "Create polished presentations, docs, and project decks from a single prompt." },
-
-      // AUDIO & DESIGN (8)
-      { id: "d-suno", title: "Suno AI", category: "Audio & Design", domain: "suno.com", url: "https://suno.com", badge: "Trending", desc: "Generate complete original songs with vocals and instruments from text." },
-      { id: "d-udio", title: "Udio", category: "Audio & Design", domain: "udio.com", url: "https://www.udio.com", desc: "AI music studio crafting high-fidelity tracks across any mood or genre." },
-      { id: "d-elevenlabs", title: "ElevenLabs", category: "Audio & Design", domain: "elevenlabs.io", url: "https://elevenlabs.io", badge: "Trending", desc: "Ultra-realistic AI text-to-speech voiceovers for YouTube Shorts and Reels." },
-      { id: "d-adobepod", title: "Adobe Podcast", category: "Audio & Design", domain: "podcast.adobe.com", url: "https://podcast.adobe.com/enhance", desc: "Clean background noise and make phone recordings sound like a studio mic." },
-      { id: "d-figma", title: "Figma", category: "Audio & Design", domain: "figma.com", url: "https://www.figma.com", desc: "Collaborative UI/UX design tool for websites, mobile apps, and wireframes." },
-      { id: "d-coolors", title: "Coolors", category: "Audio & Design", domain: "coolors.co", url: "https://coolors.co", desc: "Fast color palette generator to discover matching gradients and brand colors." },
-      { id: "d-fontjoy", title: "Fontjoy", category: "Audio & Design", domain: "fontjoy.com", url: "https://fontjoy.com", desc: "Deep-learning tool to generate balanced, stylish font pairings in one click." },
-      { id: "d-looka", title: "Looka", category: "Audio & Design", domain: "looka.com", url: "https://looka.com", desc: "AI-assisted logo maker and brand kit designer for creators and startups." },
-
-      // PRODUCTIVITY (8)
-      { id: "p-notion", title: "Notion AI", category: "Productivity", domain: "notion.so", url: "https://www.notion.so", badge: "Trending", desc: "All-in-one workspace for notes, tasks, wikis, and smart AI writing help." },
-      { id: "p-otter", title: "Otter.ai", category: "Productivity", domain: "otter.ai", url: "https://otter.ai", desc: "Record meetings or lectures for instant transcripts and bullet-point summaries." },
-      { id: "p-napkin", title: "Napkin AI", category: "Productivity", domain: "napkin.ai", url: "https://www.napkin.ai", badge: "New", desc: "Turn plain text ideas into clean visual diagrams and infographics automatically." },
-      { id: "p-quillbot", title: "QuillBot", category: "Productivity", domain: "quillbot.com", url: "https://quillbot.com", desc: "Paraphrase, summarize, and polish essays or emails cleanly in seconds." },
-      { id: "p-grammarly", title: "Grammarly", category: "Productivity", domain: "grammarly.com", url: "https://www.grammarly.com", desc: "Real-time AI writing assistant for grammar, clarity, and tone fixes." },
-      { id: "p-tome", title: "Tome", category: "Productivity", domain: "tome.app", url: "https://tome.app", desc: "Build sleek narrative pitch decks and visual summaries with AI assistance." },
-      { id: "p-zapier", title: "Zapier", category: "Productivity", domain: "zapier.com", url: "https://zapier.com", desc: "Automate repetitive tasks across 7,000+ apps without writing a line of code." },
-      { id: "p-tinywow", title: "TinyWow", category: "Productivity", domain: "tinywow.com", url: "https://tinywow.com", badge: "Trending", desc: "100+ free online tools for PDFs, videos, images, and file conversions." }
+      { name: "ChatGPT Free", cat: "Writing", desc: "Drafting, brainstorming, and quick explanations.", url: "https://chatgpt.com", trending: true },
+      { name: "Perplexity", cat: "Study", desc: "Source-backed answers for research and notes.", url: "https://www.perplexity.ai", trending: true },
+      { name: "Ideogram", cat: "Image", desc: "Clean typography and poster-style visuals.", url: "https://ideogram.ai", trending: true },
+      { name: "Hugging Face Spaces", cat: "Coding", desc: "Open-source demos for audio, vision, and code.", url: "https://huggingface.co/spaces", trending: false },
+      { name: "CapCut Web", cat: "Video", desc: "Fast captions and short-form edits.", url: "https://www.capcut.com", trending: false }
     ];
 
-    // =========================================================
-    // 10 VIRAL VISUAL PHOTO PROMPTS
-    // =========================================================
     const PROMPTS = [
-      {
-        id: "pr-golden",
-        title: "Golden Hour Sunlight Portrait",
-        badge: "Trending",
-        grad: "grad-golden",
-        tag: "Warm Sun Rays",
-        desc: "Adds natural late-afternoon golden sunlight glowing softly across the face.",
-        content: "Edit this photo so warm golden hour sunlight is falling naturally across the face and shoulders, soft lens flare from the side, rich warm tones, natural skin texture, shallow depth of field, shot on 85mm lens, photorealistic, keep exact face and outfit unchanged."
-      },
-      {
-        id: "pr-bw",
-        title: "Black & White Moody Studio",
-        badge: "Trending",
-        grad: "grad-bw",
-        tag: "Monochrome B&W",
-        desc: "Transforms any normal photo into a high-contrast, timeless monochrome portrait.",
-        content: "Convert this photo into a dramatic high-contrast black and white moody studio portrait, crisp facial details, deep rich shadows, subtle silver film grain, soft directional side lighting on the face, editorial magazine style, preserve exact facial features."
-      },
-      {
-        id: "pr-bokeh",
-        title: "DSLR Background Blur",
-        badge: "Trending",
-        grad: "grad-bokeh",
-        tag: "f/1.4 Creamy Bokeh",
-        desc: "Keeps the subject razor-sharp while blurring the background like a DSLR lens.",
-        content: "Keep the person in the foreground completely sharp and in crisp focus, apply a natural creamy DSLR f/1.4 bokeh blur to the entire background with soft glowing light circles, accurate edge separation around hair and shoulders, realistic camera depth of field."
-      },
-      {
-        id: "pr-sunset",
-        title: "Cinematic Sunset Sky",
-        grad: "grad-sunset",
-        tag: "Vibrant Horizon",
-        desc: "Replaces a dull sky with a breathtaking orange, pink, and purple sunset.",
-        content: "Replace the background sky with a breathtaking cinematic sunset sky filled with glowing orange, pink, and deep purple clouds near the horizon, add matching warm rim light along the subject's hair and edges so lighting blends naturally, photorealistic outdoor portrait."
-      },
-      {
-        id: "pr-cyber",
-        title: "Cyberpunk Neon Street",
-        badge: "New",
-        grad: "grad-cyber",
-        tag: "Neon Pink & Cyan",
-        desc: "Adds futuristic glowing pink and cyan city neon reflections at night.",
-        content: "Transform this portrait into a cinematic cyberpunk night street scene with glowing cyan and magenta neon signs reflecting softly on the face and outfit, blurred rainy city lights in the background, ultra-sharp eyes, 35mm night photography, keep exact face unchanged."
-      },
-      {
-        id: "pr-vintage",
-        title: "Vintage Film Grain",
-        grad: "grad-vintage",
-        tag: "Retro 35mm Film",
-        desc: "Applies nostalgic 90s Kodak film colors, subtle grain, and soft flash glow.",
-        content: "Give this photo an authentic 1990s 35mm film camera aesthetic, warm faded Kodak Gold color palette, subtle natural film grain, soft on-camera flash lighting, slightly muted shadows, candid nostalgic vibe, keep the subject's exact face and pose unchanged."
-      },
-      {
-        id: "pr-minimal",
-        title: "Minimalist Clean Studio",
-        grad: "grad-minimal",
-        tag: "Soft Clean Backdrop",
-        desc: "Places you in a crisp minimalist studio with balanced editorial lighting.",
-        content: "Place the subject against a clean minimalist soft light-gray studio backdrop, soft diffused beauty lighting from the front-left, crisp natural skin texture, balanced neutral tones, modern editorial portrait aesthetic, keep exact face and outfit unchanged."
-      },
-      {
-        id: "pr-rainy",
-        title: "Rainy Night Reflection",
-        badge: "New",
-        grad: "grad-rainy",
-        tag: "Moody Rainy Glass",
-        desc: "Creates an atmospheric night portrait with glowing street reflections on rain.",
-        content: "Edit this photo as a moody cinematic night portrait viewed through a rain-streaked glass window, soft cool-blue ambient light with warm glowing street bokeh reflected on the wet glass, natural expression, photorealistic, keep exact face unchanged."
-      },
-      {
-        id: "pr-coffee",
-        title: "Warm Coffee Shop Aesthetic",
-        badge: "New",
-        grad: "grad-coffee",
-        tag: "Cozy Cafe Vibes",
-        desc: "Blends warm ambient cafe lighting, cozy wood tones, and soft bokeh.",
-        content: "Give this photo a cozy warm coffee shop aesthetic, soft amber pendant lights glowing in the blurred background, warm earthy brown and cream tones, gentle window light illuminating the face, candid lifestyle photography, keep exact face and outfit unchanged."
-      },
-      {
-        id: "pr-motion",
-        title: "Dynamic Sports Motion",
-        grad: "grad-motion",
-        tag: "Action Speed Blur",
-        desc: "Adds energetic directional motion blur for a high-impact action look.",
-        content: "Keep the subject's face sharp and focused while adding dramatic directional speed motion blur to the background and edges, high-energy sports editorial color grading, crisp contrast, subtle rim lighting, dynamic magazine cover aesthetic, preserve exact likeness."
-      }
+      { title: "Neon Editorial Portrait", text: "Editorial portrait in rain-slicked neon alley, cyan rim light, 85mm lens, crisp shadows, no clutter." },
+      { title: "Exam Concept Breakdown", text: "Explain this concept like a sharp tutor in 5 bullet points, 1 real-life analogy, and 3 trap questions." }
     ];
 
-    // =========================================================
-    // STATE & DOM REFERENCES
-    // =========================================================
-    const ITEMS_PER_PAGE = 6;
-    let currentPage = "Home";
-    let pageNumber = 1;
-    let searchQuery = "";
-    let savedIds = new Set();
+    const saved = new Set(JSON.parse(localStorage.getItem("th_saved") || "[]"));
+    let onlySaved = false;
 
-    try {
-      const stored = JSON.parse(localStorage.getItem("techhub_saved_v3") || "[]");
-      if (Array.isArray(stored)) savedIds = new Set(stored);
-    } catch (e) {}
+    const toast = (msg) => {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 1600);
+    };
 
-    const appMain = document.getElementById("appMain");
-    const searchInput = document.getElementById("searchInput");
-    const clearSearchBtn = document.getElementById("clearSearchBtn");
-    const categoryNav = document.getElementById("categoryNav");
-    const logoBtn = document.getElementById("logoBtn");
-    const dotsBtn = document.getElementById("dotsBtn");
-    const dropdownMenu = document.getElementById("dropdownMenu");
-    const savedCountBadge = document.getElementById("savedCountBadge");
-    const themeIcon = document.getElementById("themeIcon");
-    const themeLabel = document.getElementById("themeLabel");
-    const modalBackdrop = document.getElementById("modalBackdrop");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalBody = document.getElementById("modalBody");
-    const modalCloseBtn = document.getElementById("modalCloseBtn");
-    const toast = document.getElementById("toast");
+    const renderTools = () => {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("categorySelect").value;
+      const grid = document.getElementById("toolsGrid");
 
-    let toastTimer;
-
-    // =========================================================
-    // HELPERS
-    // =========================================================
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.remove("opacity-0", "translate-y-4");
-      toast.classList.add("opacity-100", "translate-y-0");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove("opacity-100", "translate-y-0");
-        toast.classList.add("opacity-0", "translate-y-4");
-      }, 1900);
-    }
-
-    function copyText(text, msg) {
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast(msg);
-      } catch (e) {
-        showToast("Could not copy. Try again.");
-      }
-    }
-
-    function updateSavedBadge() {
-      savedCountBadge.textContent = savedIds.size;
-    }
-
-    function persistSaved() {
-      try {
-        localStorage.setItem("techhub_saved_v3", JSON.stringify(Array.from(savedIds)));
-      } catch (e) {}
-      updateSavedBadge();
-    }
-
-    function applyTheme(mode) {
-      const isDark = mode === "dark";
-      document.documentElement.classList.toggle("dark", isDark);
-      themeIcon.innerHTML = isDark ? "&#9728;&#65039;" : "&#127769;";
-      themeLabel.textContent = isDark ? "Light Mode" : "Dark Mode";
-      try {
-        localStorage.setItem("techhub_theme", mode);
-      } catch (e) {}
-    }
-
-    // =========================================================
-    // CARD TEMPLATES
-    // =========================================================
-    function badgeHTML(badge) {
-      if (badge === "Trending") {
-        return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/15 text-orange-600 dark:text-orange-400 border border-orange-500/30 whitespace-nowrap">&#128293; Trending</span>`;
-      }
-      if (badge === "New") {
-        return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 whitespace-nowrap">&#10024; New</span>`;
-      }
-      return "";
-    }
-
-    function toolCardHTML(tool, idx) {
-      const isSaved = savedIds.has(tool.id);
-      const favicon = `https://www.google.com/s2/favicons?domain=${tool.domain}&sz=128`;
-      const initial = tool.title.charAt(0).toUpperCase();
-
-      return `
-        <article class="animate-card flex flex-col gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 dark:hover:border-sky-500/50 shadow-sm hover:shadow-xl hover:shadow-sky-500/5 transition-all" style="animation-delay:${idx * 40}ms">
-          <div class="flex items-start gap-3">
-            <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-center shrink-0 font-extrabold text-sky-500 overflow-hidden">
-              <img src="${favicon}" alt="${tool.title}" class="w-7 h-7 object-contain rounded" loading="lazy" onerror="this.parentElement.textContent='${initial}'" />
-            </div>
-            <div class="flex-1 min-w-0">
-              <h3 class="font-bold text-[15px] truncate">${tool.title}</h3>
-              <div class="flex flex-wrap items-center gap-1.5 mt-1">
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-600 dark:text-sky-400 whitespace-nowrap">${tool.category}</span>
-                ${badgeHTML(tool.badge)}
-              </div>
-            </div>
-            <button onclick="toggleSave('${tool.id}')" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-center text-lg shrink-0 transition-all active:scale-90 ${isSaved ? 'bg-amber-400/15 border-amber-400/50 text-amber-400' : 'bg-slate-50 dark:bg-slate-950 text-slate-400 hover:text-amber-400'}" aria-label="Bookmark ${tool.title}">
-              ${isSaved ? "&#9733;" : "&#9734;"}
-            </button>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">${tool.desc}</p>
-          <div class="flex gap-2 pt-1">
-            <a href="${tool.url}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-sky-500 to-indigo-500 hover:opacity-95 active:scale-95 transition-all">Visit Tool &#8599;</a>
-            <button onclick="copyItem('${tool.id}')" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:border-sky-500/50 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-all">Copy Link</button>
-          </div>
-        </article>
-      `;
-    }
-
-    function promptCardHTML(prompt, idx) {
-      const isSaved = savedIds.has(prompt.id);
-
-      return `
-        <article class="animate-card flex flex-col gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-purple-400/60 dark:hover:border-purple-500/50 shadow-sm hover:shadow-xl transition-all" style="animation-delay:${idx * 40}ms">
-          <div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden ${prompt.grad} flex flex-col justify-between p-3 border border-white/10">
-            <div class="flex items-center justify-between">
-              ${badgeHTML(prompt.badge)}
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/55 text-white backdrop-blur-sm">Demo Preview</span>
-            </div>
-            <div class="text-white drop-shadow-md">
-              <p class="text-sm sm:text-base font-extrabold leading-tight">${prompt.tag}</p>
-            </div>
-          </div>
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <h3 class="font-bold text-[15px] truncate">${prompt.title}</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${prompt.desc}</p>
-            </div>
-            <button onclick="toggleSave('${prompt.id}')" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-center text-lg shrink-0 transition-all active:scale-90 ${isSaved ? 'bg-amber-400/15 border-amber-400/50 text-amber-400' : 'bg-slate-50 dark:bg-slate-950 text-slate-400 hover:text-amber-400'}" aria-label="Bookmark ${prompt.title}">
-              ${isSaved ? "&#9733;" : "&#9734;"}
-            </button>
-          </div>
-          <div class="prompt-scroll p-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-xs text-slate-700 dark:text-slate-300 max-h-24 overflow-y-auto leading-relaxed">${prompt.content}</div>
-          <div class="flex gap-2 pt-1 mt-auto">
-            <button onclick="copyItem('${prompt.id}')" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-sky-500 to-indigo-500 hover:opacity-95 active:scale-95 transition-all">Copy Prompt</button>
-            <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:border-sky-500/50 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-all">Open Gemini &#8599;</a>
-          </div>
-        </article>
-      `;
-    }
-
-    function paginationHTML(total) {
-      const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
-      if (totalPages <= 1) return "";
-
-      return `
-        <div class="mt-8 flex items-center justify-center gap-3">
-          <button onclick="setPageNumber(${pageNumber - 1})" ${pageNumber <= 1 ? "disabled" : ""} class="px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 disabled:opacity-40 disabled:cursor-not-allowed hover:border-sky-500/50 transition-colors">&larr; Previous</button>
-          <span class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">Page ${pageNumber} of ${totalPages}</span>
-          <button onclick="setPageNumber(${pageNumber + 1})" ${pageNumber >= totalPages ? "disabled" : ""} class="px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 disabled:opacity-40 disabled:cursor-not-allowed hover:border-sky-500/50 transition-colors">Next &rarr;</button>
-        </div>
-      `;
-    }
-
-    // =========================================================
-    // MAIN RENDER
-    // =========================================================
-    function updateNavPills() {
-      document.querySelectorAll(".nav-pill").forEach(btn => {
-        const active = !searchQuery.trim() && btn.dataset.page === currentPage;
-        btn.className = active
-          ? "nav-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-sky-500 to-indigo-500 text-white border border-transparent shadow-md shadow-sky-500/25 transition-all"
-          : "nav-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-sky-400/50 transition-all";
+      const list = TOOLS.filter(t => {
+        const matchQ = !q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q);
+        const matchCat = cat === "all" || t.cat === cat;
+        const matchSaved = !onlySaved || saved.has(t.name);
+        return matchQ && matchCat && matchSaved;
       });
-    }
 
-    function render() {
-      updateNavPills();
-      const q = searchQuery.trim().toLowerCase();
+      document.getElementById("countPill").textContent = `${TOOLS.length} Tools • ${PROMPTS.length} Prompts`;
+      document.getElementById("savedCountText").textContent = `${saved.size} tools bookmarked on this device.`;
+      document.getElementById("spotTool").textContent = TOOLS[0]?.name || "TechHub";
 
-      // Search View
-      if (q) {
-        const foundTools = TOOLS.filter(t => (t.title + " " + t.category + " " + t.desc + " " + (t.badge || "")).toLowerCase().includes(q));
-        const foundPrompts = PROMPTS.filter(p => (p.title + " " + p.tag + " " + p.desc + " " + p.content).toLowerCase().includes(q));
-        const all = [
-          ...foundTools.map(item => ({ kind: "tool", item })),
-          ...foundPrompts.map(item => ({ kind: "prompt", item }))
-        ];
-        const start = (pageNumber - 1) * ITEMS_PER_PAGE;
-        const paged = all.slice(start, start + ITEMS_PER_PAGE);
-
-        appMain.innerHTML = `
-          <div class="flex items-center justify-between gap-3 mb-5">
-            <div>
-              <h2 class="text-xl font-extrabold">Search Results (${all.length})</h2>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Matches across tools &amp; photo prompts</p>
-            </div>
-            <button onclick="clearSearch()" class="text-xs sm:text-sm font-bold text-sky-500 hover:underline">Clear</button>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            ${all.length ? paged.map((e, i) => e.kind === "tool" ? toolCardHTML(e.item, i) : promptCardHTML(e.item, i)).join("") : `<div class="col-span-full text-center py-12 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-slate-500">No tools or prompts matched your search.</div>`}
-          </div>
-          ${paginationHTML(all.length)}
-        `;
-        return;
-      }
-
-      // Saved Bookmarks View
-      if (currentPage === "Saved") {
-        const savedTools = TOOLS.filter(t => savedIds.has(t.id));
-        const savedPrompts = PROMPTS.filter(p => savedIds.has(p.id));
-        const all = [
-          ...savedTools.map(item => ({ kind: "tool", item })),
-          ...savedPrompts.map(item => ({ kind: "prompt", item }))
-        ];
-        const start = (pageNumber - 1) * ITEMS_PER_PAGE;
-        const paged = all.slice(start, start + ITEMS_PER_PAGE);
-
-        appMain.innerHTML = `
-          <div class="flex items-center justify-between gap-3 mb-5">
-            <div>
-              <h2 class="text-xl font-extrabold">Saved Bookmarks (${all.length})</h2>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Stored locally on your device</p>
-            </div>
-            <button onclick="navigateTo('Home')" class="text-xs sm:text-sm font-bold text-sky-500 hover:underline">&larr; Home</button>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            ${all.length ? paged.map((e, i) => e.kind === "tool" ? toolCardHTML(e.item, i) : promptCardHTML(e.item, i)).join("") : `<div class="col-span-full text-center py-12 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-slate-500">No bookmarks yet. Tap the star (&#9734;) icon on any tool or prompt to save it here.</div>`}
-          </div>
-          ${paginationHTML(all.length)}
-        `;
-        return;
-      }
-
-      // Photo Prompts Page
-      if (currentPage === "Photo Prompts") {
-        const start = (pageNumber - 1) * ITEMS_PER_PAGE;
-        const paged = PROMPTS.slice(start, start + ITEMS_PER_PAGE);
-
-        appMain.innerHTML = `
-          <div class="flex items-center justify-between gap-3 mb-5">
-            <div>
-              <h2 class="text-xl sm:text-2xl font-extrabold">Viral Photo Prompts (${PROMPTS.length})</h2>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Showing ${start + 1}&ndash;${Math.min(start + ITEMS_PER_PAGE, PROMPTS.length)} of ${PROMPTS.length} &bull; Copy prompt &amp; tap Open Gemini</p>
-            </div>
-            <button onclick="navigateTo('Home')" class="text-xs sm:text-sm font-bold text-sky-500 hover:underline shrink-0">&larr; Home</button>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            ${paged.map((p, i) => promptCardHTML(p, i)).join("")}
-          </div>
-          ${paginationHTML(PROMPTS.length)}
-        `;
-        return;
-      }
-
-      // Home Page
-      if (currentPage === "Home") {
-        const ordered = [
-          ...TOOLS.filter(t => t.badge === "Trending"),
-          ...TOOLS.filter(t => t.badge === "New"),
-          ...TOOLS.filter(t => !t.badge)
-        ];
-        const start = (pageNumber - 1) * ITEMS_PER_PAGE;
-        const paged = ordered.slice(start, start + ITEMS_PER_PAGE);
-
-        appMain.innerHTML = `
-          <section class="text-center max-w-2xl mx-auto mb-8">
-            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/25 mb-3">62 Free AI Tools &bull; 10 Visual Prompts</span>
-            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-              All Free <span class="bg-gradient-to-r from-sky-400 to-indigo-500 bg-clip-text text-transparent">AI Tools</span> in One Place
-            </h1>
-            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-3">Coding, AI chat, image &amp; video, study, audio, and viral photo prompts — fast, clean, and no login required.</p>
-          </section>
-
-          <div class="flex items-center justify-between gap-3 mb-4">
-            <div>
-              <h2 class="text-lg sm:text-xl font-extrabold">Featured &amp; Trending Tools</h2>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Showing ${start + 1}&ndash;${Math.min(start + ITEMS_PER_PAGE, ordered.length)} of ${ordered.length} items</p>
-            </div>
-            <button onclick="navigateTo('Photo Prompts')" class="text-xs sm:text-sm font-bold text-sky-500 hover:underline shrink-0">Photo Prompts &rarr;</button>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            ${paged.map((t, i) => toolCardHTML(t, i)).join("")}
-          </div>
-          ${paginationHTML(ordered.length)}
-        `;
-        return;
-      }
-
-      // Category Pages
-      const filtered = TOOLS.filter(t => t.category === currentPage);
-      const start = (pageNumber - 1) * ITEMS_PER_PAGE;
-      const paged = filtered.slice(start, start + ITEMS_PER_PAGE);
-
-      appMain.innerHTML = `
-        <div class="flex items-center justify-between gap-3 mb-5">
+      grid.innerHTML = list.map(t => `
+        <article class="card">
           <div>
-            <h2 class="text-xl sm:text-2xl font-extrabold">${currentPage} (${filtered.length})</h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Showing ${start + 1}&ndash;${Math.min(start + ITEMS_PER_PAGE, filtered.length)} of ${filtered.length} free tools</p>
+            <div class="row">
+              <span class="badge b-cat">${t.cat}</span>
+              ${t.trending ? '<span class="badge b-trend">Trending</span>' : ''}
+            </div>
+            <h3>${t.name}</h3>
+            <p>${t.desc}</p>
           </div>
-          <button onclick="navigateTo('Home')" class="text-xs sm:text-sm font-bold text-sky-500 hover:underline shrink-0">&larr; Home</button>
+          <div class="card-foot">
+            <a class="link-btn" href="${t.url}" target="_blank" rel="noopener">Open Tool →</a>
+            <button class="save-btn" onclick="toggleSave('${t.name.replace(/'/g, "\\'")}')">${saved.has(t.name) ? "★" : "☆"}</button>
+          </div>
+        </article>
+      `).join("") || `<p style="color:var(--muted)">No matching tools found.</p>`;
+    };
+
+    const renderPrompts = () => {
+      document.getElementById("promptsGrid").innerHTML = PROMPTS.map((p, i) => `
+        <div class="prompt-card">
+          <strong>${p.title}</strong>
+          <div class="prompt-text">${p.text}</div>
+          <button class="btn btn-ghost" onclick="copyPrompt(${i})">Copy Prompt</button>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          ${paged.map((t, i) => toolCardHTML(t, i)).join("")}
-        </div>
-        ${paginationHTML(filtered.length)}
-      `;
-    }
-
-    // =========================================================
-    // GLOBAL ACTIONS
-    // =========================================================
-    window.navigateTo = function(page) {
-      currentPage = page;
-      pageNumber = 1;
-      searchQuery = "";
-      searchInput.value = "";
-      clearSearchBtn.classList.add("hidden");
-      clearSearchBtn.classList.remove("flex");
-      render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      `).join("");
     };
 
-    window.clearSearch = function() {
-      searchQuery = "";
-      searchInput.value = "";
-      clearSearchBtn.classList.add("hidden");
-      clearSearchBtn.classList.remove("flex");
-      pageNumber = 1;
-      render();
+    window.toggleSave = (name) => {
+      if (saved.has(name)) saved.delete(name); else saved.add(name);
+      localStorage.setItem("th_saved", JSON.stringify([...saved]));
+      renderTools();
+      toast(saved.has(name) ? "Saved to favorites" : "Removed from saved");
     };
 
-    window.setPageNumber = function(num) {
-      pageNumber = num;
-      render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    window.copyPrompt = (i) => {
+      navigator.clipboard?.writeText(PROMPTS[i].text);
+      toast("Prompt copied!");
     };
 
-    window.toggleSave = function(id) {
-      if (savedIds.has(id)) {
-        savedIds.delete(id);
-        showToast("Removed from Bookmarks");
-      } else {
-        savedIds.add(id);
-        showToast("Saved to Bookmarks!");
-      }
-      persistSaved();
-      render();
-    };
-
-    window.copyItem = function(id) {
-      const tool = TOOLS.find(t => t.id === id);
-      if (tool) {
-        copyText(tool.url, "Tool link copied!");
-        return;
-      }
-      const prompt = PROMPTS.find(p => p.id === id);
-      if (prompt) {
-        copyText(prompt.content, "Photo prompt copied!");
-      }
-    };
-
-    // =========================================================
-    // EVENT LISTENERS
-    // =========================================================
-    searchInput.addEventListener("input", e => {
-      searchQuery = e.target.value;
-      pageNumber = 1;
-      const hasVal = searchQuery.length > 0;
-      clearSearchBtn.classList.toggle("hidden", !hasVal);
-      clearSearchBtn.classList.toggle("flex", hasVal);
-      render();
+    document.getElementById("searchInput").addEventListener("input", renderTools);
+    document.getElementById("categorySelect").addEventListener("change", renderTools);
+    document.getElementById("rouletteBtn").addEventListener("click", () => {
+      const pick = TOOLS[Math.floor(Math.random() * TOOLS.length)];
+      document.getElementById("spotTool").textContent = `${pick.name} — ${pick.desc}`;
+      toast(`Picked: ${pick.name}`);
     });
-
-    clearSearchBtn.addEventListener("click", window.clearSearch);
-
-    categoryNav.addEventListener("click", e => {
-      const btn = e.target.closest(".nav-pill");
-      if (btn) window.navigateTo(btn.dataset.page);
+    document.getElementById("shareBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(location.href);
+      toast("TechHub link copied!");
     });
-
-    logoBtn.addEventListener("click", () => window.navigateTo("Home"));
-
-    // Dropdown Menu
-    function closeMenu() {
-      dropdownMenu.classList.add("hidden");
-      dotsBtn.setAttribute("aria-expanded", "false");
-    }
-
-    dotsBtn.addEventListener("click", e => {
-      e.stopPropagation();
-      const willOpen = dropdownMenu.classList.contains("hidden");
-      dropdownMenu.classList.toggle("hidden");
-      dotsBtn.setAttribute("aria-expanded", String(willOpen));
+    document.getElementById("savedFilterBtn").addEventListener("click", (e) => {
+      onlySaved = !onlySaved;
+      e.target.classList.toggle("active", onlySaved);
+      renderTools();
     });
-
-    document.addEventListener("click", e => {
-      if (!dropdownMenu.contains(e.target) && e.target !== dotsBtn) closeMenu();
-    });
-
-    // Modals
-    function openModal(title, html) {
-      modalTitle.textContent = title;
-      modalBody.innerHTML = html;
-      modalBackdrop.classList.remove("hidden");
-      modalBackdrop.classList.add("flex");
-    }
-
-    function closeModal() {
-      modalBackdrop.classList.add("hidden");
-      modalBackdrop.classList.remove("flex");
-    }
-
-    modalCloseBtn.addEventListener("click", closeModal);
-    modalBackdrop.addEventListener("click", e => {
-      if (e.target === modalBackdrop) closeModal();
-    });
-
-    document.getElementById("menuSavedBtn").addEventListener("click", () => {
-      closeMenu();
-      window.navigateTo("Saved");
-    });
-
-    document.getElementById("menuThemeBtn").addEventListener("click", () => {
-      const isDark = document.documentElement.classList.contains("dark");
-      applyTheme(isDark ? "light" : "dark");
-      closeMenu();
-    });
-
-    document.getElementById("menuShareBtn").addEventListener("click", () => {
-      closeMenu();
-      if (navigator.share) {
-        navigator.share({
-          title: "TechHub — 62+ Free AI Tools & Viral Photo Prompts",
-          text: "Check out TechHub for free AI tools and viral photo prompts!",
-          url: window.location.href
-        }).catch(() => {});
-      } else {
-        copyText(window.location.href, "Website link copied!");
-      }
-    });
-
-    document.getElementById("menuAboutBtn").addEventListener("click", () => {
-      closeMenu();
-      openModal("About TechHub", `
-        <p><strong>TechHub</strong> is a fast, mobile-first web directory hosting 62+ free AI tools and 10 ready-to-use viral photo-editing prompts.</p>
-        <p>Built for students, developers, and creators so you can access everything in one place without downloading dozens of apps.</p>
-      `);
-    });
-
-    document.getElementById("menuPrivacyBtn").addEventListener("click", () => {
-      closeMenu();
-      openModal("Privacy Policy", `
-        <p>TechHub respects your privacy. We do not require accounts or store personal information such as your name, email, or phone number on our servers.</p>
-        <p><strong>Local Storage:</strong> Your Light/Dark theme preference and Saved Bookmarks are stored locally on your own device.</p>
-        <p><strong>Third-Party Links &amp; Advertising:</strong> TechHub links to external AI tools and may serve third-party ads (such as Google AdSense) that use cookies to deliver relevant content. You can control cookies in your browser settings.</p>
-      `);
-    });
-
-    document.getElementById("menuSuggestBtn").addEventListener("click", () => {
-      closeMenu();
-      openModal("Suggest a Tool", `
-        <p>Know a great free AI tool or viral prompt? Send it in below.</p>
-        <form id="suggestForm" class="space-y-3 mt-2">
-          <div>
-            <label class="block text-xs font-bold mb-1">Tool or Prompt Name</label>
-            <input type="text" required placeholder="e.g. Suno AI" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold mb-1">Website URL</label>
-            <input type="url" required placeholder="https://example.com" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold mb-1">Category</label>
-            <select class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
-              <option>Coding</option>
-              <option>AI Chat</option>
-              <option>Image &amp; Video</option>
-              <option>Study</option>
-              <option>Audio &amp; Design</option>
-              <option>Productivity</option>
-              <option>Photo Prompts</option>
-            </select>
-          </div>
-          <button type="submit" class="w-full py-2.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-sky-500 to-indigo-500 hover:opacity-95 transition-opacity">Submit Suggestion</button>
-        </form>
-      `);
-
-      document.getElementById("suggestForm").addEventListener("submit", e => {
-        e.preventDefault();
-        closeModal();
-        showToast("Thanks! Suggestion received.");
+    document.querySelectorAll(".dock button[data-go]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        onlySaved = false;
+        document.getElementById("savedFilterBtn").classList.remove("active");
+        document.querySelectorAll(".dock button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.go).scrollIntoView({ behavior: "smooth" });
+        renderTools();
       });
     });
 
-    // =========================================================
-    // INIT
-    // =========================================================
-    let initialTheme = "dark";
-    try {
-      initialTheme = localStorage.getItem("techhub_theme") || "dark";
-    } catch (e) {}
-
-    applyTheme(initialTheme);
-    updateSavedBadge();
-    render();
+    renderTools();
+    renderPrompts();
   </script>
 </body>
 </html>
